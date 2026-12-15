@@ -30,6 +30,7 @@
 #include <algorithm>
 
 #if defined WIN32 || defined __WINDOWS__
+#define WIN32_LEAN_AND_MEAN
 #ifdef __WIN_LOW_FRAG_HEAP__
 #define _WIN32_WINNT 0x0501
 #endif
@@ -121,6 +122,7 @@ inline int OTSYS_THREAD_WAITSIGNAL_TIMED(OTSYS_THREAD_SIGNALVAR& signal, OTSYS_T
 typedef int socklen_t;
 
 #else  // #if defined WIN32 || defined __WINDOWS__
+#define WIN32_LEAN_AND_MEAN
 
 #include <pthread.h>
 #include <semaphore.h>
@@ -202,6 +204,7 @@ inline int OTSYS_THREAD_WAITSIGNAL_TIMED(OTSYS_THREAD_SIGNALVAR& signal, OTSYS_T
 
 
 #endif // #if defined WIN32 || defined __WINDOWS__
+#define WIN32_LEAN_AND_MEAN
 
 
 #ifdef __DEBUG_CRITICALSECTION__

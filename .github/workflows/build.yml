@@ -35,7 +35,7 @@ jobs:
 
       - name: Install dependencies via vcpkg
         run: |
-          C:\vcpkg\vcpkg install lua:x64-windows libxml2:x64-windows zlib:x64-windows --triplet x64-windows
+          C:\vcpkg\vcpkg install lua:x64-windows libxml2:x64-windows zlib:x64-windows boost:x64-windows --triplet x64-windows
         shell: cmd
 
       - name: Configure CMake

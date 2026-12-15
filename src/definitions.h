@@ -65,7 +65,6 @@ typedef uint64_t u_int64_t;
 #endif
 
 #include <stdint.h>
-typedef int64_t __int64;
 
 #else
 
