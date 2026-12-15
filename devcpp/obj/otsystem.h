@@ -39,7 +39,7 @@
 #include <stdlib.h>
 #include <conio.h>
 #include <sys/timeb.h>
-#include <winsock.h>
+#include <winsock2.h>
 
 #define OTSYS_CREATE_THREAD(a, b) _beginthread(a, 0, b)
 

@@ -1,0 +1,181 @@
+# Compiled Object files
+*.o
+*.obj
+*.slo
+*.lo
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Shared libraries
+*.so
+*.so.*
+*.dylib
+
+# Frameworks
+*.framework
+
+# Build directories
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.aps
+*.vspsdb
+*.vdf
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# SQL
+*.sql
+*.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Secrets and credentials
+*.pem
+*.key
+*.secret
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Node modules (if using npm scripts)
+node_modules/
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Package lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Distribution / packaging
+dist/
+release/
+
+# Test coverage
+.nyc_output/
+.coverage/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Executables (compiled binaries)
+*.exe
+*.out
+*.app
+
+# Duplicate/backup files (German "Kopie" = copy)
+*Kopie*
+*Backup*
+*.bak
+
+# Dev-C++ specific files and old build artifacts
+devcpp/obj/
+devcpp/*.o
+devcpp/*.obj
+devcpp/*.a
+devcpp/*.lib
+devcpp/*.dll
+*.layout
+*.map
+*.dev
+*.devcpp
+
+# Legacy file duplicates
+data/guilds_old.xml
+data/Kopie von guilds.xml
+data/Kopie (2) von guilds.xml
+data/Kopie (3) von guilds.xml
+
+# Backup player files (duplicate directories)
+data/Kopie von players/
+data/player ordner/Kopie von players/
+data/player ordner/players standart/
+data/player ordner/
+
+# Linux/macOS specific
+*.swp
+*.swo
+*~
+
+# IDE specific - Visual Studio Code
+.vscode/
+
+# IDE specific - Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Qt specific
+*.pro.user
+*qmake.conf
+
+# Autotools
+autom4te.cache/
+configure.ac~
+config.log
+config.status
+configure
+Makefile.in
+Makefile.am
+
+# Debug/IDE directories
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# CMake specific
+CTestTestfile.cmake
+_deps/
+_install/
+
+# Compiled server artifacts (YurOTS specific)
+yur.otserv
+otserv
+tibia.exe
+tibia10.exe

@@ -7,7 +7,7 @@
 // modify it under the terms of the GNU General Public License
 // as published by the Free Software Foundation; either version 2
 // of the License, or (at your option) any later version.
-// 
+//
 // This program is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -22,9 +22,9 @@
 #ifndef __definitions_h
 #define __definitions_h
 
-
-
-typedef unsigned long long uint64_t;
+#ifdef _MSC_VER
+#define _CRT_SECURE_NO_WARNINGS
+#endif
 
 #ifdef XML_GCC_FREE
 #define xmlFreeOTSERV(s)	free(s)
@@ -32,15 +32,23 @@ typedef unsigned long long uint64_t;
 #define xmlFreeOTSERV(s)	xmlFree(s)
 #endif
 
-#if defined __WINDOWS__ || defined WIN32
+#if defined(__WINDOWS__) || defined(WIN32)
 
 #define OTSYS_THREAD_RETURN  void
 
 #define EWOULDBLOCK WSAEWOULDBLOCK
 
+#ifndef WIN64
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
+typedef unsigned long long uint64_t;
+#else
+typedef uint32_t u_int32_t;
+typedef uint16_t u_int16_t;
+typedef uint8_t u_int8_t;
+typedef uint64_t u_int64_t;
+#endif
 
 #pragma warning(disable:4786) // msvc too long debug names in stl
 
@@ -55,6 +63,9 @@ typedef unsigned char uint8_t;
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+
+#include <stdint.h>
+typedef int64_t __int64;
 
 #else
 

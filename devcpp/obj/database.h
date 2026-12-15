@@ -22,8 +22,7 @@
 #define __DATABASE_H
 
 #ifdef WIN32
-//#include <winsock2.h>
-#include <winsock.h>
+#include <winsock2.h>
 #endif
 
 #ifdef __MYSQL_ALT_INCLUDE__

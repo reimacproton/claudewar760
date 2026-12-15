@@ -1,212 +1,239 @@
----------------------------- OTServ configuration ------------------------------
+-- ============================================================================
+-- YurOTS Configuration File
+-- ============================================================================
+-- This is the main configuration file for the YurOTS server.
+-- Update these settings to match your server's requirements.
+-- ============================================================================
 
--- datadir
+-- ----------------------------------------------------------------------------
+-- General Settings
+-- ----------------------------------------------------------------------------
+
+-- Data directory - where game data files are located
 datadir = "data/"
 
--- sets what map to load
+-- Map file to load
 map = "data/world/thais.otx"
 
--- OTBM for binary, SQL for SQL map, XML for OTX maps
+-- Map format: OTBM (binary), SQL (database), XML (OTX format)
 mapkind = "XML"
 
--- SQL for acc/player info from SQL, XML for acc/player info from XML
+-- Player/account data source: SQL (database), XML (files)
 sourcedata = "XML"
 
--- the message the player gets when he logs in
-loginmsg = "Welcome to World War Server. Use 1/1 = Antica 2/2 = Nova 3/3 Secura 4/4 Amera 5/5 Calmera 6/6 Hiberna 7/7 Harmonia ;) I hope you like it. \n Use !frags to see how many players you pwned. \n And use !report to report stuff!"
+-- Login message shown when players enter their account
+loginmsg = [[Welcome to World War Server.
+Use 1/1 through 7/7 to select your world:
+1/1 Antica, 2/2 Nova, 3/3 Secura, 4/4 Amera, 5/5 Calmera, 6/6 Hiberna, 7/7 Harmonia
+Check !frags for your kill count
+Use !report to report issues]]
 
--- the port otserv listens on
-port = "7171"
+-- Server port to listen on
+port = 7171
 
--- name of our server
+-- Server name shown to players
 servername = "World War"
 
--- name of the owner of our server
+-- Server owner information
 ownername = "Danger"
-
--- email of the owner of our server
 owneremail = ""
 
--- the url for more server info
+-- Server website and location
 url = ""
-
--- the location of the server
 location = "Germany"
 
--- the ip the server should redirect too (auto - set as first local ip)
-ip = "217.228.58.81"
+-- Server IP address (0.0.0.0 for all interfaces)
+ip = "0.0.0.0"
 
--- The messagebox you sometimes get before you choose characters
-motd = "Welcome to the ultimate World War Server. \n 1/1 Antica \n 2/2 Nova \n 3/3 Secura \n 4/4 Amera \n 5/5 Calmera \n 6/6 Hiberna \n 7/7 Harmonia"
-motdnum="0"
+-- Message of the Day shown when joining worlds
+motd = [[Welcome to the World War Server!
+Worlds:
+1/1 Antica | 2/2 Nova | 3/3 Secura
+4/4 Amera | 5/5 Calmera | 6/6 Hiberna | 7/7 Harmonia]]
+motdnum = 0
 
--- use md5 passwords for accounts, yes/no
-md5passwords = "no"
+-- ----------------------------------------------------------------------------
+-- Security Settings
+-- ----------------------------------------------------------------------------
 
--- world type. options: pvp, no-pvp, pvp-enforced
+-- Use MD5 hashes for passwords (yes/no, recommended: no for new servers)
+md5passwords = false
+
+-- World type: "pvp", "no-pvp", "pvp-enforced"
 worldtype = "pvp-enforced"
 
--- max number of players allowed
-maxplayers = "100"
+-- Maximum concurrent players
+maxplayers = 100
 
--- exhausted time in ms (1000 = 1sec)
-exhausted = 1900
+-- ----------------------------------------------------------------------------
+-- Game Mechanics
+-- ----------------------------------------------------------------------------
 
--- exhaustion time for healing spells (1000 = 1sec)
-exhaustedheal = 1000
+-- Exhaustion times (in milliseconds)
+exhausted = 1900        -- Regular action exhaustion
+exhaustedheal = 1000    -- Healing spell exhaustion
+exhaustedadd = 0        -- Extra exhaustion when already exhausted
 
--- how many ms to add if the player is already exhausted and tries to cast a spell (1000 = 1sec)
-exhaustedadd = 0
+-- Combat settings
+pzlocked = 10000        -- Time in combat (10 seconds)
+allowclones = 0         -- Allow multiple logins of same character
 
--- how long does the player has to stay out of fight to get pz unlocked in ms (1000 = 1sec)
-pzlocked = 10*1000
+-- Vocation definitions
+vocations = {
+    "Sorcerer",
+    "Druid",
+    "Paladin",
+    "Knight"
+}
+promoted_vocations = {
+    "Master Sorcerer",
+    "Elder Druid",
+    "Royal Paladin",
+    "Elite Knight"
+}
 
--- allow multiple logins of the same char
-allowclones = 0
 
--- vocation names
-vocations = {"a sorcerer", "a druid", "a paladin", "a knight"}
-promoted_vocations = {"a master sorcerer", "an elder druid", "a royal paladin", "an elite knight"}
+-- ----------------------------------------------------------------------------
+-- Database Configuration (for SQL mode)
+-- ----------------------------------------------------------------------------
 
-
---- SQL part
+-- Account/player database
 sql_host = "localhost"
 sql_user = "root"
 sql_pass = ""
 sql_db   = "otserv"
 
-
---- SQL MAP part
+-- Map database (when using SQL maps)
 sqlmap = "test_map"
 map_host = "localhost"
 map_user = "root"
 map_pass = ""
 map_db   = ""
 
-------------------------- YurOTS basic configuration ---------------------------
+-- ----------------------------------------------------------------------------
+-- YurOTS Extended Settings
+-- ----------------------------------------------------------------------------
 
--- name of your world (seen on the character list when logging in)
+-- World name (shown on character selection screen)
 worldname = "World War"
 
--- how often do server saves it's state (0 = off, 5 = 5min, 60 = hour)
+-- Auto-save interval (0 = disabled, 5 = 5 minutes, 60 = 1 hour)
 autosave = 0
 
--- builtin account maker (rook/main/none)
+-- Built-in account creator: "rook", "main", or "none"
 accmaker = "none"
 
--- do you want to enable cap system? (yes/no)
-capsystem = "yes"
+-- ----------------------------------------------------------------------------
+-- Advanced Game Settings
+-- ----------------------------------------------------------------------------
 
--- do you want players to learn spells before they can use them? (yes/no)
-learnspells = "no"
+-- Enable capacity system
+capsystem = true
 
--- do you want to give premium account to all players? (yes/no)
-freepremmy = "no"
+-- Require spell learning before casting
+learnspells = false
 
--- do you want premium players to wait in queue as others? (yes/no)
-queuepremmy = "yes"
+-- Grant premium to all players (for testing)
+freepremmy = false
 
--- how much % of {exp, mana, skill, eq, bp} do you lose when dying
-diepercent = {"7", "7", "7", "7", "100"}
+-- Premium players skip the login queue
+queuepremmy = true
 
--- how many summons player can have
+-- Death penalty: {vocation_exp, exp, mana_loss, skill_loss, eq_loss}
+diepercent = {7, 7, 7, 7, 100}
+
+-- Summon configuration
 maxsummons = 0
+summonsallvoc = false
 
--- do you want to give summons for all vocations? (yes/no)
-summonsallvoc = "no"
+-- Item wear/tier system
+spearlosechance = 50  -- Chance to lose equipped weapon on shot (0-100)
 
--- chance of losing a spear when shot (0 - none lost, 100000 - all lost)
-spearlosechance = 50
+-- Player management
+kicktime = 15               -- AFK kick time (minutes)
+maxdepotitems = 1000        -- Maximum depot items
+maxhousetileitems = 10      -- Max items per house tile
+maxdeathentries = 10        -- Death list entries to save
 
--- anti-afk - maximum idle time to kick player (1 = 1min)
-kicktime = 15
+-- ----------------------------------------------------------------------------
+-- Spell/Rod/Wand Configuration
+-- ----------------------------------------------------------------------------
 
--- maximum number of items player can keep in his/her depot
-maxdepotitems = 1000
+-- Rod mana consumption: {snakebite, moonlight, volcanic, quagmire, tempest}
+rodmana = {2, 3, 5, 8, 13}
 
--- maximum number of items on a house tile (including those in containers)
-maxhousetileitems = 10
+-- Wand mana consumption: {vortex, dragonbreath, plague, cosmic, inferno}
+wandmana = {2, 3, 5, 8, 13}
 
--- how much death entries are saved in players file (old are deleted)
-maxdeathentries = 10
+-- Rod shooting range: {snakebite, moonlight, volcanic, quagmire, tempest}
+rodrange = {4, 3, 2, 1, 3}
 
--- mana consumend by {snakebite, moonlight, volcanic, quagmire, tempest} rod
-rodmana = {"2", "3", "5", "8", "13"}
+-- Wand shooting range: {vortex, dragonbreath, plague, cosmic, inferno}
+wandrange = {4, 3, 2, 1, 3}
 
--- mana consumed by wand of {vortex, dragonbreath, plague, cosmic energy, inferno}
-wandmana = {"2", "3", "5", "8", "13"}
+-- Burst arrow damage formula: {min_mult, max_mult, min_base, max_base}
+-- Damage = (1*lvl + 5*mlvl) * (min_base to max_base) * mult
+burstarrowdmg = {1.0, 5.0, 0.34, 0.55}
 
--- shooting range of {snakebite, moonlight, volcanic, quagmire, tempest} rod
-rodrange = {"4", "3", "2", "1", "3"}
+-- ----------------------------------------------------------------------------
+-- Experience & Skill Multipliers
+-- ----------------------------------------------------------------------------
 
--- shooting range of  wand of {vortex, dragonbreath, plague, cosmic energy, inferno}
-wandrange = {"4", "3", "2", "1", "3"}
-
--- damage of burst arrows blast
--- default is from (1*lvl+5*mlvl)*0.24 to (1*lvl+5*mlvl)*0.55
-burstarrowdmg = {"1.0", "5.0", "0.34", "0.55"}
-
---------------------------- Multipliers and gains ------------------------------
-
--- experience multiplier (how much faster you got exp from monsters)
+-- Base experience multiplier
 expmul = 1
 
--- experience multiplier for pvp-enforced (how much faster you got exp from players)
+-- PvP experience multiplier (pvp-enforced worlds)
 expmulpvp = 1
 
--- skill multipliers: 1 - rl tibia, 10 - ten times faster etc. {no-voc, sorcerer, druid, paladin, knight}
-weaponmul = {"1", "1", "1", "1", "1"}
-distmul = {"1", "1", "1", "1", "1"}
-shieldmul = {"1", "1", "1", "1", "1"}
-manamul = {"1", "1", "1", "1", "1"}
+-- Skill advancement multipliers (1 = normal Tibia rates)
+-- {none, sorcerer, druid, paladin, knight}
+weaponmul = {1, 1, 1, 1, 1}   -- Sword/axe/club skills
+distmul = {1, 1, 1, 1, 1}     -- Distance fighting
+shieldmul = {1, 1, 1, 1, 1}   -- Shielding skill
+manamul = {1, 1, 1, 1, 1}     -- Magic level
 
--- how much points of life,mana,cap do you get when advancing {no-voc, sorcerer, druid, paladin, knight}
-capgain = {"10", "10", "10", "20", "25"}
-managain = {"5", "30", "30", "15", "5"}
-hpgain = {"5", "5", "5", "10", "15"}
+-- ----------------------------------------------------------------------------
+-- Level Advancement Gains per level
+-- ----------------------------------------------------------------------------
+-- {none, sorcerer, druid, paladin, knight}
+capgain = {10, 10, 10, 20, 25}  -- Capacity gain
+managain = {5, 30, 30, 15, 5}   -- Mana gain
+hpgain = {5, 5, 5, 10, 15}      -- Hit points gain
 
--- how much faster do you recovery life,mana after eating food (1 - rl tibia)
-healthtickmul = 50
-manatickmul = 90
--------------------------------- Skull system ----------------------------------
+-- Food regeneration rates (1 = normal Tibia)
+healthtickmul = 50  -- HP ticks per minute from food
+manatickmul = 90    -- Mana ticks per minute from food
+-- ----------------------------------------------------------------------------
+-- Skull System
+-- ----------------------------------------------------------------------------
 
--- how many unjustified kills to get a red skull
+-- Unjustified kills required for red skull
 redunjust = 1
 
--- how many unjustified kills to get banned
+-- Unjustified kills required for ban (0 = disabled)
 banunjust = 999999999
 
--- how long do you have white skull after attacking player (1 = 1min)
-hittime = 2
+-- White skull durations (in minutes)
+hittime = 2    -- After attacking a player
+whitetime = 5  -- After killing a player
 
--- how long do you have white skull after killing player (1 = 1min)
-whitetime = 5
+-- Red skull duration (in minutes, 0 = permanent)
+redtime = 0
 
--- how long do you have red skull (1 = 1min)
-redtime = 9999999*60
+-- Frag (unjustified kill) expiration (in minutes, 0 = permanent)
+fragtime = 0
 
--- how long do you have to wait to lose 1 unjustified kill (1 = 1min)
-fragtime = 9999999*60
+-- ----------------------------------------------------------------------------
+-- GM Access Levels
+-- ----------------------------------------------------------------------------
+-- Higher numbers = more permissions
 
------------------------------- GM access rights --------------------------------
+accesshouse = 0    -- Open house doors
+accessenter = 1    -- Login during closed server
+accessprotect = 3  -- Ignore penalties
+accesstalk = 3     -- Colored chat colors
+accessremote = 3   -- Move items remotely
+accesslook = 3     -- Debug look feature
 
--- access to walk into houses and open house doors
-accesshouse = 0
-
--- access to login without waiting in the queue or when server is closed
-accessenter = 1
-
--- access to ignore damage, exhaustion, cap limit and be ignored by monsters
-accessprotect = 3
-
--- access to broadcast messages and talk in colors (#c blabla - in public channels)
-accesstalk = 3
-
--- access to move distant items from/to distant locations
-accessremote = 3
-
--- access to see id and position of the item you are looking at
-accesslook = 3
-
--- speed of attack in seconds (no-voc, sorc, druid, pally, knight)
-speed = {"2.5", "1.2", "1.2", "1.2", "0.8"}
+-- Attack speed modifiers for vocations (seconds between attacks)
+speed = {2.5, 1.2, 1.2, 1.2, 0.8}

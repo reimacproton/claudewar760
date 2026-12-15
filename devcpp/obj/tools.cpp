@@ -69,7 +69,7 @@ void hexdump(unsigned char *_data, int _len) {
             fprintf(stderr, "   ");
         fprintf(stderr, " ");
         for (i = 0; i < 16 && i < _len; i++)
-            fprintf(stderr, "%c", (_data[i] & 0x70) < 32 ? '·' : _data[i]);
+            fprintf(stderr, "%c", (_data[i] & 0x70) < 32 ? 'Â·' : _data[i]);
         fprintf(stderr, "\n");
     }
 }
@@ -95,68 +95,68 @@ pthread_t *detach(void *(*_fn)(void *), void *_arg) {
 char upchar(char c) {
     if (c >= 'a' && c <= 'z')
         return c - 'a' + 'A';
-    else if (c == 'à')
-        return 'À';
-    else if (c == 'á')
-        return 'Á';
-    else if (c == 'â')
-        return 'Â';
-    else if (c == 'ã')
-        return 'Ã';
-    else if (c == 'ä')
-        return 'Ä';
-    else if (c == 'å')
-        return 'Å';
-    else if (c == 'æ')
-        return 'Æ';
-    else if (c == 'ç')
-        return 'Ç';
-    else if (c == 'è')
-        return 'È';
-    else if (c == 'é')
-        return 'É';
-    else if (c == 'ê')
-        return 'Ê';
-    else if (c == 'ë')
-        return 'Ë';
-    else if (c == 'ì')
-        return 'Ì';
-    else if (c == 'í')
-        return 'Í';
-    else if (c == 'î')
-        return 'Î';
-    else if (c == 'ï')
-        return 'Ï';
-    else if (c == 'ð')
-        return 'Ð';
-    else if (c == 'ñ')
-        return 'Ñ';
-    else if (c == 'ò')
-        return 'Ò';
-    else if (c == 'ó')
-        return 'Ó';
-    else if (c == 'ô')
-        return 'Ô';
-    else if (c == 'õ')
-        return 'Õ';
-    else if (c == 'ö')
-        return 'Ö';
-    else if (c == 'ø')
-        return 'Ø';
-    else if (c == 'ù')
-        return 'Ù';
-    else if (c == 'ú')
-        return 'Ú';
-    else if (c == 'û')
-        return 'Û';
-    else if (c == 'ü')
-        return 'Ü';
-    else if (c == 'ý')
-        return 'Ý';
-    else if (c == 'þ')
-        return 'Þ';
-    else if (c == 'ÿ')
-        return 'ß';
+    else if (c == 'Ã ')
+        return 'Ã€';
+    else if (c == 'Ã¡')
+        return 'Ã';
+    else if (c == 'Ã¢')
+        return 'Ã‚';
+    else if (c == 'Ã£')
+        return 'Ãƒ';
+    else if (c == 'Ã¤')
+        return 'Ã„';
+    else if (c == 'Ã¥')
+        return 'Ã…';
+    else if (c == 'Ã¦')
+        return 'Ã†';
+    else if (c == 'Ã§')
+        return 'Ã‡';
+    else if (c == 'Ã¨')
+        return 'Ãˆ';
+    else if (c == 'Ã©')
+        return 'Ã‰';
+    else if (c == 'Ãª')
+        return 'ÃŠ';
+    else if (c == 'Ã«')
+        return 'Ã‹';
+    else if (c == 'Ã¬')
+        return 'ÃŒ';
+    else if (c == 'Ã­')
+        return 'Ã';
+    else if (c == 'Ã®')
+        return 'ÃŽ';
+    else if (c == 'Ã¯')
+        return 'Ã';
+    else if (c == 'Ã°')
+        return 'Ã';
+    else if (c == 'Ã±')
+        return 'Ã‘';
+    else if (c == 'Ã²')
+        return 'Ã’';
+    else if (c == 'Ã³')
+        return 'Ã“';
+    else if (c == 'Ã´')
+        return 'Ã”';
+    else if (c == 'Ãµ')
+        return 'Ã•';
+    else if (c == 'Ã¶')
+        return 'Ã–';
+    else if (c == 'Ã¸')
+        return 'Ã˜';
+    else if (c == 'Ã¹')
+        return 'Ã™';
+    else if (c == 'Ãº')
+        return 'Ãš';
+    else if (c == 'Ã»')
+        return 'Ã›';
+    else if (c == 'Ã¼')
+        return 'Ãœ';
+    else if (c == 'Ã½')
+        return 'Ã';
+    else if (c == 'Ã¾')
+        return 'Ãž';
+    else if (c == 'Ã¿')
+        return 'ÃŸ';
     else
         return c;
 }
