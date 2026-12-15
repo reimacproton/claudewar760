@@ -25,7 +25,7 @@ jobs:
         uses: lukka/get-cmake@latest
 
       - name: Install Ninja
-        uses: seanmiddleditch/gha-setup-ninja@v1
+        uses: seanmiddleditch/gha-setup-ninja@v2
 
       - name: Install vcpkg
         run: |
