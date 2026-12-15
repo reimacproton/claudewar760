@@ -7,9 +7,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Compiler flags
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
-set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -DDEBUG")
-set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
+if(NOT MSVC)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
+    set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -DDEBUG")
+    set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
+endif()
 
 # Windows-specific settings
 if(WIN32)
@@ -28,8 +30,10 @@ if(WIN32)
         set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Od /Zi /DDEBUG")
         set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /O2 /DNDEBUG")
 
-        # Runtime library settings (static runtime for easier distribution)
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+        # Runtime library settings - use dynamic runtime to match vcpkg packages
+        # vcpkg packages are built with dynamic runtime (/MD or /MDd)
+        set(CMAKE_MSVC_RUNTIME_LIBRARY "Dynamic" CACHE STRING "Use dynamic CRT")
+        set(CMAKE_MSVC_RUNTIME_LIBRARY_DEBUG "DynamicDebug" CACHE STRING "Use dynamic CRT for debug")
 
         # Windows-specific definitions
         set(OTSERVE_DEFINES ${OTSERVE_DEFINES}
@@ -245,26 +249,15 @@ else()
     )
 endif()
 
-# Required dependencies
+# Required dependencies - using vcpkg-provided packages
 find_package(Lua REQUIRED)
-target_include_directories(yur.otserv PRIVATE ${LUA_INCLUDE_DIR})
-target_link_libraries(yur.otserv PRIVATE ${LUA_LIBRARIES})
+target_link_libraries(yur.otserv PRIVATE Lua::Lua)
 
 find_package(ZLIB REQUIRED)
 target_link_libraries(yur.otserv PRIVATE ZLIB::ZLIB)
 
 find_package(LibXml2 REQUIRED)
 target_link_libraries(yur.otserv PRIVATE LibXml2::LibXml2)
-
-# Post-build step to copy DLLs from lib/ to build output
-if(WIN32)
-    add_custom_command(TARGET yur.otserv POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-        ${CMAKE_SOURCE_DIR}/lib
-        $<TARGET_FILE_DIR:yur.otserv>
-        COMMENT "Copying DLLs from lib/ to build output directory"
-    )
-endif()
 
 # Optional SQL libraries
 if(ENABLE_SQL)
