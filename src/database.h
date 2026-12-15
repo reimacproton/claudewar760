@@ -25,6 +25,7 @@
 #include <winsock2.h>
 #endif
 
+#if defined(USE_SQL) && defined(ENABLE_SQL)
 #ifdef __MYSQL_ALT_INCLUDE__
 #include <mysql.h>
 #else
@@ -191,5 +192,11 @@ private:
 	MYSQL m_handle;
 };
 
+#else // !defined(USE_SQL) || !defined(ENABLE_SQL)
+
+// Database functionality disabled - SQL not enabled
+// Add stub implementations or conditional compilation as needed
+
+#endif // defined(USE_SQL) && defined(ENABLE_SQL)
 
 #endif

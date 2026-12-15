@@ -23,11 +23,7 @@
 #define __OTSERV_ITEMS_H
 
 
-#ifdef __GNUC__
-#include <ext/hash_map>
-#else
-#include <hash_map>
-#endif
+#include <unordered_map>
 #include <string>
 #include "const76.h"
 #include "itemloader.h"
@@ -71,15 +67,15 @@ public:
 	unsigned short clientId;
 
   unsigned short maxItems;   // maximum size if this is a container
-	double weight;						 // weight of the item, e.g. throwing distance depends on it
+	double weight;					 // weight of the item, e.g. throwing distance depends on it
 	std::string			name;			 // the name of the item
 	std::string			description;	 // additional description... as in "The blade is a magic flame." for fireswords
   WeaponType			weaponType;
   amu_t						amuType;
   subfight_t			shootType;
-  int							attack;
-  int							defence;
-  int							armor;
+  int						attack;
+  int						defence;
+  int						armor;
 	unsigned short	slot_position;
   unsigned short	decayTo;
   unsigned short	decayTime;
@@ -98,7 +94,7 @@ public:
 	int             runeMagLevel;
 	bool            pickupable;
 	bool            rotable;
-	int 			rotateTo;
+	int 				rotateTo;
 
 #ifdef TLM_HOUSE_SYSTEM
 	bool isDoor;
@@ -114,11 +110,11 @@ public:
 	int             lightLevel;
 	int             lightColor;
 
-	bool						floorChangeDown;
-	bool						floorChangeNorth;
-	bool						floorChangeSouth;
-	bool						floorChangeEast;
-	bool						floorChangeWest;
+	bool					floorChangeDown;
+	bool					floorChangeNorth;
+	bool					floorChangeSouth;
+	bool					floorChangeEast;
+	bool					floorChangeWest;
 	bool            hasHeight; //blockpickupable
 
 	bool blockSolid;
@@ -137,21 +133,18 @@ public:
 	//bool            multitype;
 	//bool            iscontainer;
 	//bool            groundtile;
-	//bool						blockpickupable;
-	//bool						canWalkThrough;
-	//bool						notMoveable;
-	//bool						blocking;						// people can walk on it
-	//bool						blockingProjectile;
-	//bool						noFloorChange;
-	//bool						isDoor;
-	//bool						isDoorWithLock;
+	//bool					blockpickupable;
+	//bool					canWalkThrough;
+	//bool					notMoveable;
+	//bool					blocking;						// people can walk on it
+	//bool					blockingProjectile;
+	//bool					noFloorChange;
+	//bool					isDoor;
+	//bool					isDoorWithLock;
 };
 
-#ifdef __GNUC__
-typedef __gnu_cxx::hash_map<unsigned long, unsigned long> ReverseItemMap;
-#else
-typedef stdext::hash_map<unsigned long, unsigned long> ReverseItemMap;
-#endif
+typedef std::unordered_map<unsigned long, unsigned long> ReverseItemMap;
+
 
 class Items {
 public:
@@ -170,11 +163,7 @@ public:
 	static long dwBuildNumber;
 	
 protected:
-	#ifdef __GNUC__
-	typedef __gnu_cxx::hash_map<unsigned short, ItemType*> ItemMap;
-	#else
-	typedef stdext::hash_map<unsigned short, ItemType*> ItemMap;
-	#endif
+	typedef std::unordered_map<unsigned short, ItemType*> ItemMap;
 	
 	ItemMap items;
 	static ReverseItemMap revItems;
@@ -183,12 +172,3 @@ protected:
 };
 
 #endif
-
-
-
-
-
-
-
-
-

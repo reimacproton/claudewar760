@@ -72,7 +72,6 @@ typedef int64_t __int64;
 #define OTSYS_THREAD_RETURN void*
 
 #include <stdint.h>
-typedef int64_t __int64;
 
 #endif
 
