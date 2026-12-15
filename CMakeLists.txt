@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(YurOTS VERSION 0.9.4d LANGUAGES CXX)
+project(YurOTS VERSION 0.9.4 LANGUAGES CXX)
 
 # C++ Standard
 set(CMAKE_CXX_STANDARD 17)
