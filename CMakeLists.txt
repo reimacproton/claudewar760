@@ -32,8 +32,8 @@ if(WIN32)
 
         # Runtime library settings - use dynamic runtime to match vcpkg packages
         # vcpkg packages are built with dynamic runtime (/MD or /MDd)
-        set(CMAKE_MSVC_RUNTIME_LIBRARY "Dynamic" CACHE STRING "Use dynamic CRT")
-        set(CMAKE_MSVC_RUNTIME_LIBRARY_DEBUG "DynamicDebug" CACHE STRING "Use dynamic CRT for debug")
+        set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL" CACHE STRING "Use dynamic CRT")
+        set(CMAKE_MSVC_RUNTIME_LIBRARY_DEBUG "MultiThreadedDLLDebug" CACHE STRING "Use dynamic CRT for debug")
 
         # Windows-specific definitions
         set(OTSERVE_DEFINES ${OTSERVE_DEFINES}
@@ -251,7 +251,7 @@ endif()
 
 # Required dependencies - using vcpkg-provided packages
 find_package(Lua REQUIRED)
-target_link_libraries(yur.otserv PRIVATE Lua::Lua)
+target_link_libraries(yur.otserv PRIVATE lua)
 
 find_package(ZLIB REQUIRED)
 target_link_libraries(yur.otserv PRIVATE ZLIB::ZLIB)
