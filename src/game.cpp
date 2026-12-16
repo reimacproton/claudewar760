@@ -1070,13 +1070,12 @@ bool Game::placeCreature(Position &pos, Creature* c
 			}
 
 			if(p){
-				c->eventCheck = addEvent(makeTask(1000, std::bind2nd(std::mem_fun(&Game::checkCreature), c->getID())));
+				c->eventCheck = addEvent(makeTask(1000, [this, id = c->getID()](Game*) { checkCreature(id); }));
 			}
 			else{
-				c->eventCheck = addEvent(makeTask(500, std::bind2nd(std::mem_fun(&Game::checkCreature), c->getID())));
+				c->eventCheck = addEvent(makeTask(500, [this, id = c->getID()](Game*) { checkCreature(id); }));
 			}
 
-			//c->eventCheckAttacking = addEvent(makeTask(2000, std::bind2nd(std::mem_fun(&Game::checkCreatureAttacking), c->getID())));
 		}
 	}
 	else {
@@ -3851,7 +3850,7 @@ void Game::checkPlayerWalk(unsigned long id)
 		std::cout << "checkPlayerWalk - " << ticks << std::endl;
 #endif
 */
-		player->eventAutoWalk = addEvent(makeTask(ticks, std::bind2nd(std::mem_fun(&Game::checkPlayerWalk), id)));
+		player->eventAutoWalk = addEvent(makeTask(ticks, [this, id](Game*) { checkPlayerWalk(id); }));
 	}
 	else
 		player->eventAutoWalk = 0;
@@ -3869,7 +3868,7 @@ void Game::checkCreature(unsigned long id)
 		int oldThinkTicks = creature->onThink(thinkTicks);
 
 		if(thinkTicks > 0) {
-			creature->eventCheck = addEvent(makeTask(thinkTicks, std::bind2nd(std::mem_fun(&Game::checkCreature), id)));
+			creature->eventCheck = addEvent(makeTask(thinkTicks, [this, id](Game*) { checkCreature(id); }));
 		}
 		else
 			creature->eventCheck = 0;
@@ -4138,7 +4137,7 @@ void Game::checkCreatureAttacking(unsigned long id)
            speed = 2000;
            break;                            
           }    
-                creature->eventCheckAttacking = addEvent(makeTask(speed, std::bind2nd(std::mem_fun(&Game::checkCreatureAttacking), id)));
+                creature->eventCheckAttacking = addEvent(makeTask(speed, [this, id](Game*) { checkCreatureAttacking(id); }));
 				}
 			}
 		}
@@ -4254,7 +4253,7 @@ void Game::checkSpawns(int t)
 	OTSYS_THREAD_LOCK_CLASS lockClass(gameLock, "Game::checkSpawns()");
 
 	SpawnManager::instance()->checkSpawns(t);
-	this->addEvent(makeTask(t, std::bind2nd(std::mem_fun(&Game::checkSpawns), t)));
+	this->addEvent(makeTask(t, [this, t](Game*) { checkSpawns(t); }));
 }
 
 void Game::CreateDamageUpdate(Creature* creature, Creature* attackCreature, int damage)
@@ -4380,7 +4379,7 @@ void Game::playerAutoWalk(Player* player, std::list<Direction>& path)
 #endif
 */
 
-	player->eventAutoWalk = addEvent(makeTask(ticks, std::bind2nd(std::mem_fun(&Game::checkPlayerWalk), player->getID())));
+	player->eventAutoWalk = addEvent(makeTask(ticks, [this, id = player->getID()](Game*) { checkPlayerWalk(id); }));
 
 	// then we schedule the movement...
   // the interval seems to depend on the speed of the char?
@@ -4838,7 +4837,7 @@ void Game::playerSetAttackedCreature(Player* player, unsigned long creatureid)
 	else if(attackedCreature) {
 		player->setAttackedCreature(attackedCreature);  // starting decaying
 		stopEvent(player->eventCheckAttacking);
-		player->eventCheckAttacking = addEvent(makeTask(500, std::bind2nd(std::mem_fun(&Game::checkCreatureAttacking), player->getID())));
+		player->eventCheckAttacking = addEvent(makeTask(500, [this, id = player->getID()](Game*) { checkCreatureAttacking(id); }));
 	}
 
 }
@@ -5451,7 +5450,7 @@ void Game::autoServerSave()
 {
 	OTSYS_THREAD_LOCK_CLASS lockClass(gameLock, "Game::autoServerSave()");
 	serverSave();
-	addEvent(makeTask(g_config.getGlobalNumber("autosave", 1)*60000, std::mem_fun(&Game::autoServerSave)));
+	addEvent(makeTask(g_config.getGlobalNumber("autosave", 1)*60000, [this](Game*) { autoServerSave(); }));
 }
 #endif //TLM_SERVER_SAVE
 

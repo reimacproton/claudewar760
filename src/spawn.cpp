@@ -400,7 +400,7 @@ bool SpawnManager::startup()
 	}
 
 	if(!spawns.empty()) {
-		game->addEvent(makeTask(20000, std::bind2nd(std::mem_fun(&Game::checkSpawns), 20000)));
+		game->addEvent(makeTask(20000, [game](Game*) { game->checkSpawns(20000); }));
 	}
 
 	return true;

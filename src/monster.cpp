@@ -1032,12 +1032,12 @@ void Monster::startThink()
 	setUpdateMovePos();
 
 	if(!eventCheck){
-		eventCheck = game->addEvent(makeTask(500, std::bind2nd(std::mem_fun(&Game::checkCreature), getID())));
+		eventCheck = game->addEvent(makeTask(500, [this, id = getID()](Game* game) { game->checkCreature(id); }));
 	}
 
 	if(attackedCreature != 0 && !(isSummon() && hasLostMaster)) {
 		if(!eventCheckAttacking){
-			eventCheckAttacking = game->addEvent(makeTask(500, std::bind2nd(std::mem_fun(&Game::checkCreatureAttacking), getID())));
+			eventCheckAttacking = game->addEvent(makeTask(500, [this, id = getID()](Game* game) { game->checkCreatureAttacking(id); }));
 		}
 	}
 }
@@ -1228,7 +1228,7 @@ bool Monster::doAttacks(Creature* attackedCreature, monstermode_t mode /*= MODE_
 void Monster::onAttack()
 {
 	if (attackedCreature != 0 && !(isSummon() && hasLostMaster)) {
-		this->eventCheckAttacking = game->addEvent(makeTask(500, std::bind2nd(std::mem_fun(&Game::checkCreatureAttacking), getID())));
+		this->eventCheckAttacking = game->addEvent(makeTask(500, [this, id = getID()](Game* game) { game->checkCreatureAttacking(id); }));
 
 		exhaustedTicks -= 500;
 

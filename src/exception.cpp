@@ -293,7 +293,7 @@ EXCEPTION_DISPOSITION
 void printPointer(std::ostream* output,unsigned long p){
 	*output << p;
 	if(IsBadReadPtr((void*)p,4) == 0){
-		*output << " -> " << *\(unsigned long long*\)p;
+		*output << " -> " << *(unsigned long long*)p;
 	}
 }
 

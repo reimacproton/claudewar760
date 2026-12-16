@@ -675,7 +675,7 @@ int main(int argc, char *argv[])
 
 #ifdef TLM_SERVER_SAVE
 	if (g_config.getGlobalNumber("autosave") > 0)
-		g_game.addEvent(makeTask(g_config.getGlobalNumber("autosave")*60000, std::mem_fun(&Game::autoServerSave)));
+		g_game.addEvent(makeTask(g_config.getGlobalNumber("autosave")*60000, [](Game* game) { game->autoServerSave(); }));
 	else
 		std::cout << ":: Auto server save disabled!" << std::endl;
 #endif //TLM_SERVER_SAVE
