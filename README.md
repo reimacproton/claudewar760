@@ -1,10 +1,16 @@
-# YurOTS - Yet Another Open Tibia Server
+# YurOTS - World War Edition
 
-YurOTS is a modernized fork of OpenTibia Server, originally created in 2007 and maintained with updates through 2007. This project has been reorganized with modern build systems and documentation.
+A modernized Tibia 7.6 server supporting multi-world "World War" gameplay with worlds 1/1 Antica through 7/7 Harmonia.
+
+![C++](https://img.shields.io/badge/C++-20-blue)
+![CMake](https://img.shields.io/badge/CMake-3.20%2B-orange)
+![License](https://img.shields.io/badge/License-GPL--2.0-red)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey)
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Worlds](#worlds)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Building](#building)
@@ -15,72 +21,109 @@ YurOTS is a modernized fork of OpenTibia Server, originally created in 2007 and 
 
 ## Overview
 
-YurOTS is a Tibia 7.6 protocol server that runs the "World War" world setup with 7 separate servers (1/1 Antica through 7/7 Harmonia). It includes various custom extensions including:
+YurOTS is a Tibia 7.6 protocol server that runs the "World War" world setup with **7 separate servers** (1/1 Antica through 7/7 Harmonia). It includes various custom extensions and has been modernized with C++20, CMake 3.20+, and vcpkg dependency management.
 
-- Custom guild system with automated guild creation
-- PVP Arena system
-- Login queue for premium players
-- Multi-vocation spell learning
-- Death list tracking
-- Wands and rod system
-- And many other custom features
+## Worlds
+
+| World | Name | Type | Max Players | EXP Rate | PvP EXP |
+|-------|------|------|-------------|----------|---------|
+| 1/1 | **Antica** | PvP-Enforced | 100 | 1.0x | 1.5x |
+| 2/2 | **Nova** | PvP | 100 | 1.2x | 1.2x |
+| 3/3 | **Secura** | No-PvP | 150 | 1.5x | 1.0x |
+| 4/4 | **Amera** | PvP-Enforced | 100 | 2.0x | 2.0x |
+| 5/5 | **Calmera** | PvP | 100 | 3.0x | 1.5x |
+| 6/6 | **Hiberna** | No-PvP | 150 | 5.0x | 1.0x |
+| 7/7 | **Harmonia** | PvP-Enforced | 50 | 1.0x | 2.5x |
+
+Players select their world by typing the world number in character selection (e.g., "1/1" for Antica).
 
 ## Features
 
 ### Core Features
-- Tibia 7.6 protocol support
-- Multiple world instances (1/1 - 7/7)
-- XML-based data storage
-- Lua scripting support
-- MySQL database support (optional)
+- ✅ Tibia 7.6 protocol support
+- ✅ Multiple world instances (1/1 - 7/7) with independent configs
+- ✅ XML-based data storage (SQL optional)
+- ✅ Lua 5.4 scripting support
+- ✅ MySQL/MariaDB database support (optional)
+- ✅ Modern CMake 3.20+ build system
+- ✅ vcpkg dependency management
+- ✅ C++20 standard compliance
 
-### Custom Features
+### Custom Game Features
 - **Guild System**: Automated guild creation and management
 - **PVP Arena**: Dedicated PvP arena with special rules
 - **Login Queue**: Premium players skip the queue
 - **Spell Learning**: Players can learn spells as they level up
 - **Death List**: Tracks player deaths with killer information
 - **Wands & Rods**: Magical weapons with special effects
-- **Multipliers**: Configurable XP, skills, and mana gains
+- **Multipliers**: Configurable XP, skills, and mana gains per world
 - **Premium Promotion**: Automatic promotion system
 - **Battle Window**: Damage reporting on PvP
+- **House System**: Rentable houses with doors/rights
+- **Summon System**: Configurable summons per vocation
+
+### Technical Features
+- Threaded connection handling
+- Anti-bot protection
+- IP ban management
+- Server save system
+- Comprehensive logging
+- Exception tracing (Windows)
 
 ## Requirements
 
 ### Build Dependencies
-- CMake 3.16 or higher
-- C++17 compatible compiler (GCC 7+, Clang 5+, MSVC 2017+)
-- Lua 5.0+ (recommended)
-- zlib (recommended)
+- **CMake 3.20+**
+- **C++20 compatible compiler**:
+  - MSVC 2019 16.10+ (Windows)
+  - GCC 11+ (Linux)
+  - Clang 13+ (Linux/macOS)
+- **vcpkg** (recommended for dependency management)
 
-### Runtime Dependencies
-- Lua 5.0 libraries (lua5.dll, lualib5.dll)
-- libxml2.dll (for XML parsing)
-- iconv.dll (for character encoding)
+### Runtime Dependencies (Windows)
+- Lua 5.4 DLLs (`lua54.dll`, `lua54.dll`)
+- libxml2 DLL (`libxml2.dll`)
+- zlib DLL (`zlib1.dll`)
+- OpenSSL DLLs (if using HTTPS features)
+
+All DLLs are available through vcpkg or can be placed in `lib/` directory.
 
 ## Building
 
-### Quick Build (Linux/macOS)
+### Using CMake Presets (Recommended)
 
 ```bash
-mkdir build && cd build
-cmake ..
-make -j$(nproc)
+# Configure (uses vcpkg toolchain automatically if VCPKG_ROOT is set)
+cmake --preset=release
+
+# Build
+cmake --build --preset=build-release
+
+# Run
+./build/yur.otserv
 ```
 
-### Quick Build (Windows)
+### Manual CMake (Windows)
 
 ```cmd
 mkdir build && cd build
-cmake .. -G "Visual Studio 17 2022"
+cmake .. -G "Visual Studio 17 2022" -A x64 -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%\scripts\buildsystems\vcpkg.cmake
 cmake --build . --config Release
+```
+
+### Manual CMake (Linux/macOS)
+
+```bash
+mkdir build && cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake -DCMAKE_BUILD_TYPE=Release
+make -j$(nproc)
 ```
 
 ### Build Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `ENABLE_SQL` | OFF | Enable MySQL database support |
+| `ENABLE_SQL` | OFF | Enable MySQL/MariaDB database support |
 | `ENABLE_SQL_MAP` | OFF | Enable SQL map loader |
 
 Example with SQL support:
@@ -88,44 +131,80 @@ Example with SQL support:
 cmake .. -DENABLE_SQL=ON -DENABLE_SQL_MAP=ON
 ```
 
+### vcpkg Setup (if not already installed)
+
+```bash
+# Install vcpkg
+git clone https://github.com/microsoft/vcpkg
+cd vcpkg
+./bootstrap-vcpkg.sh  # or bootstrap-vcpkg.bat on Windows
+
+# Set environment variable (add to shell profile for persistence)
+export VCPKG_ROOT=/path/to/vcpkg
+export PATH=$VCPKG_ROOT:$PATH
+
+# Install dependencies
+vcpkg install lua zlib libxml2 mysql:x64-windows
+```
+
 ## Configuration
 
-The main configuration file is `config.lua`. Key configuration options include:
+The main configuration file is `config.lua`. Key sections:
 
-- `servername` - Server display name
-- `port` - Server port (default: 7171)
-- `worldname` - World name shown to players
-- `worldtype` - pvp, no-pvp, or pvp-enforced
-- `maxplayers` - Maximum concurrent players
-- `expmul` - Experience multiplier
-- `autocheck` - Auto-save interval (0 = disabled)
+### General Settings
+```lua
+datadir = "data/"
+port = 7171
+servername = "World War"
+ip = "0.0.0.0"
+```
 
-See `config.lua` for complete configuration options.
+### World-Specific Settings (in `worlds` table)
+Each world can override:
+```lua
+worlds = {
+    [1] = { name = "Antica", worldtype = "pvp-enforced", expmul = 1.0, ... },
+    [2] = { name = "Nova", worldtype = "pvp", expmul = 1.2, ... },
+    -- ... worlds 3-7
+}
+```
+
+### Database (for SQL mode)
+```lua
+sql_host = "localhost"
+sql_user = "root"
+sql_pass = ""
+sql_db   = "otserv"
+```
+
+See `config.lua` for complete configuration options including:
+- Experience/skill multipliers per vocation
+- Skull system settings
+- House/guild configuration
+- Anti-cheat settings
+- Market/event systems
 
 ## Directory Structure
 
 ```
 YurOTS/
-├── CMakeLists.txt       # Modern CMake build configuration
-├── config.lua           # Server configuration
-├── src/                 # Source code
-│   ├── core/           # Core engine files
-│   ├── io/             # Input/Output handling
-│   ├── network/        # Network protocols
-│   ├── resources/      # Windows resources
-│   └── main.cpp        # Entry point
-├── data/                # Game data
-│   ├── items/          # Item definitions
-│   ├── monsters/       # Monster definitions
-│   ├── spells/         # Spell definitions
-│   ├── actions/        # Action scripts
-│   ├── quests/         # Quest data
-│   ├── npcs/           # NPC configurations
-│   └── world/          # Map files
-├── tools/               # Utility scripts
-│   └── *.pl            # Perl content tools
-└── lib/                 # Libraries (runtime)
-    └── *.dll           # Shared libraries
+├── CMakeLists.txt          # Modern CMake build configuration
+├── CMakePresets.json       # CMake presets for IDE/VS Code
+├── vcpkg.json              # vcpkg dependency manifest
+├── config.lua              # Server configuration
+├── src/                    # Source code
+│   ├── *.cpp               # Implementation files
+│   └── *.h                 # Header files
+├── data/                   # Game data
+│   ├── items/              # Item definitions (OTB + XML)
+│   ├── monsters/           # Monster definitions
+│   ├── spells/             # Spell definitions
+│   ├── actions/            # Action scripts (Lua)
+│   ├── npcs/               # NPC configurations
+│   └── world/              # Map files (OTX/XML/OTBM)
+├── tools/                  # Utility scripts (Perl)
+└── lib/                    # Runtime DLLs (Windows)
+    └── *.dll
 ```
 
 ## Migration Guide
@@ -134,9 +213,10 @@ YurOTS/
 
 If you were using the old Dev-C++ project:
 
-1. Install CMake 3.16+
-2. Run `cmake ..` in a build directory
-3. Compile with `make` or open the generated Visual Studio project
+1. Install CMake 3.20+
+2. Install vcpkg and dependencies: `vcpkg install lua zlib libxml2 mysql:x64-windows`
+3. Run `cmake --preset=release` in a build directory
+4. Compile with `cmake --build --preset=build-release`
 
 ### From Old Directory Structure
 
@@ -146,7 +226,7 @@ The source files have been reorganized:
 
 Note: Object files (`.o`), IDE project files, and backup files (`Kopie von *`) were removed during modernization.
 
-### Removed Files
+### Removed Files (Manual Cleanup)
 
 The following duplicate/backup files should be manually removed:
 - `data/guilds.xml`, `data/Kopie (2) von guilds.xml`, `data/Kopie (3) von guilds.xml` → Keep only `guilds.xml`
@@ -161,8 +241,43 @@ The following duplicate/backup files should be manually removed:
 
 No structural changes to data files - they remain in `data/` with their existing organization.
 
+## Running the Server
+
+```bash
+# Windows
+./build/Release/yur.otserv.exe
+
+# Linux
+./build/yur.otserv
+```
+
+The server will:
+1. Load `config.lua`
+2. Initialize Lua scripting
+3. Load spells, actions, commands
+4. Load items, monsters, map
+5. Start listening on port 7171
+
+## Development
+
+### Code Style
+- C++20 standard
+- Modern CMake practices
+- RAII for resource management
+- Smart pointers preferred over raw
+
+### Adding New Features
+1. Add source files to `CMakeLists.txt` `SOURCES`/`HEADERS`
+2. Add any new compile definitions to `OTSERVE_DEFINES`
+3. Update `config.lua` if new settings needed
+4. Add Lua scripts to `data/` as appropriate
+
 ## License
 
-This project is licensed under the GNU General Public License v2.0 as per the original OpenTibia license.
+This project is licensed under the **GNU General Public License v2.0** as per the original OpenTibia license.
 
 See `LICENSE` for full license text.
+
+---
+
+*YurOTS - Bringing Tibia 7.6 back to life with modern C++*

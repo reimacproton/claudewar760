@@ -179,3 +179,36 @@ yur.otserv
 otserv
 tibia.exe
 tibia10.exe
+
+# vcpkg
+vcpkg/
+vcpkg_installed/
+
+# Dependency directories (built by vcpkg)
+packages/
+installed/
+
+# CMake user presets (local overrides)
+CMakeUserPresets.json
+
+# Profiling
+*.gcno
+*.gcda
+*.gcov
+*.profraw
+*.profdata
+
+# Clang/Analyzer
+*.plist
+*.html
+
+# AddressSanitizer
+asan_log/
+
+# Runtime libraries (should be in lib/ or installed via vcpkg)
+*.dll
+!lib/*.dll
+
+# Backup config files
+config.lua.bak
+config.lua.backup

@@ -29,8 +29,8 @@ jobs:
 
       - name: Install vcpkg
         run: |
-          git clone https://github.com/Microsoft/vcpkg.git C:\vcpkg
-          C:\vcpkg\bootstrap-vcpkg.bat
+          git clone --depth 1 --branch 2023.11.20 https://github.com/Microsoft/vcpkg.git C:\vcpkg
+          C:\vcpkg\bootstrap-vcpkg.bat --no-self-update
         shell: pwsh
 
       - name: Install dependencies via vcpkg
