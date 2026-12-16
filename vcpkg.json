@@ -5,7 +5,10 @@
     "homepage": "https://github.com/YurOTS/YurOTS",
     "license": "GPL-2.0-or-later",
     "dependencies": [
-        "boost",
+        "boost-function",
+        "boost-bind",
+        "boost-tokenizer",
+        "boost-pool",
         "lua",
         "zlib",
         "libxml2"
