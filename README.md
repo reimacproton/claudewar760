@@ -1,6 +1,6 @@
 # YurOTS - World War Edition
 
-A modernized Tibia 7.6 server supporting multi-world "World War" gameplay with worlds 1/1 Antica through 7/7 Harmonia.
+A modernized Tibia 7.6 server configured as one PvP-Enforced world. Characters retain their individual spawn and temple positions from their saved player data.
 
 ![C++](https://img.shields.io/badge/C++-20-blue)
 ![CMake](https://img.shields.io/badge/CMake-3.20%2B-orange)
@@ -10,7 +10,7 @@ A modernized Tibia 7.6 server supporting multi-world "World War" gameplay with w
 ## Table of Contents
 
 - [Overview](#overview)
-- [Worlds](#worlds)
+- [Game Mode](#game-mode)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Building](#building)
@@ -21,27 +21,17 @@ A modernized Tibia 7.6 server supporting multi-world "World War" gameplay with w
 
 ## Overview
 
-YurOTS is a Tibia 7.6 protocol server that runs the "World War" world setup with **7 separate servers** (1/1 Antica through 7/7 Harmonia). It includes various custom extensions and has been modernized with C++20, CMake 3.20+, and vcpkg dependency management.
+YurOTS is a Tibia 7.6 protocol server configured for a single "World War" PvP-Enforced world. Team members keep the spawn and temple locations stored in their character XML files under `data/players/`. The project has been modernized with C++20, CMake 3.20+, and vcpkg dependency management.
 
-## Worlds
+## Game Mode
 
-| World | Name | Type | Max Players | EXP Rate | PvP EXP |
-|-------|------|------|-------------|----------|---------|
-| 1/1 | **Antica** | PvP-Enforced | 100 | 1.0x | 1.5x |
-| 2/2 | **Nova** | PvP | 100 | 1.2x | 1.2x |
-| 3/3 | **Secura** | No-PvP | 150 | 1.5x | 1.0x |
-| 4/4 | **Amera** | PvP-Enforced | 100 | 2.0x | 2.0x |
-| 5/5 | **Calmera** | PvP | 100 | 3.0x | 1.5x |
-| 6/6 | **Hiberna** | No-PvP | 150 | 5.0x | 1.0x |
-| 7/7 | **Harmonia** | PvP-Enforced | 50 | 1.0x | 2.5x |
-
-Players select their world by typing the world number in character selection (e.g., "1/1" for Antica).
+The server runs one world with `worldtype = "pvp-enforced"`. Each character's saved `spawn` and `temple` positions are loaded from its XML file, preserving the existing team start locations.
 
 ## Features
 
 ### Core Features
 - ✅ Tibia 7.6 protocol support
-- ✅ Multiple world instances (1/1 - 7/7) with independent configs
+- ✅ One PvP-Enforced world with character-specific saved spawn locations
 - ✅ XML-based data storage (SQL optional)
 - ✅ Lua 5.4 scripting support
 - ✅ MySQL/MariaDB database support (optional)
@@ -56,7 +46,7 @@ Players select their world by typing the world number in character selection (e.
 - **Spell Learning**: Players can learn spells as they level up
 - **Death List**: Tracks player deaths with killer information
 - **Wands & Rods**: Magical weapons with special effects
-- **Multipliers**: Configurable XP, skills, and mana gains per world
+- **Multipliers**: Configurable XP, skills, and mana gains
 - **Premium Promotion**: Automatic promotion system
 - **Battle Window**: Damage reporting on PvP
 - **House System**: Rentable houses with doors/rights
@@ -80,13 +70,7 @@ Players select their world by typing the world number in character selection (e.
   - Clang 13+ (Linux/macOS)
 - **vcpkg** (recommended for dependency management)
 
-### Runtime Dependencies (Windows)
-- Lua 5.4 DLLs (`lua54.dll`, `lua54.dll`)
-- libxml2 DLL (`libxml2.dll`)
-- zlib DLL (`zlib1.dll`)
-- OpenSSL DLLs (if using HTTPS features)
-
-All DLLs are available through vcpkg or can be placed in `lib/` directory.
+The Windows ZIP includes the executable, game data, configuration, and runtime DLLs from vcpkg (Lua 5.4, libxml2, zlib, and transitive dependencies).
 
 ## Building
 
@@ -190,14 +174,11 @@ servername = "World War"
 ip = "0.0.0.0"
 ```
 
-### World-Specific Settings (in `worlds` table)
-Each world can override:
+### World Settings
 ```lua
-worlds = {
-    [1] = { name = "Antica", worldtype = "pvp-enforced", expmul = 1.0, ... },
-    [2] = { name = "Nova", worldtype = "pvp", expmul = 1.2, ... },
-    -- ... worlds 3-7
-}
+worldname = "World War"
+worldtype = "pvp-enforced"
+maxplayers = 100
 ```
 
 ### Database (for SQL mode)

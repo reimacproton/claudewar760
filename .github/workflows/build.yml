@@ -31,7 +31,6 @@ jobs:
       - name: Setup vcpkg
         run: |
           C:\vcpkg\bootstrap-vcpkg.bat
-          C:\vcpkg\vcpkg.exe install --triplet=x64-windows
         shell: cmd
 
       - name: Configure CMake
@@ -39,6 +38,7 @@ jobs:
           cmake -B build -S . ^
             -G "Ninja" ^
             -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake ^
+            -DVCPKG_INSTALLED_DIR=%CD%/build/vcpkg_installed ^
             -DCMAKE_BUILD_TYPE=Release ^
             -DENABLE_SQL=OFF
         shell: cmd
@@ -47,21 +47,21 @@ jobs:
         run: cmake --build build --parallel
         shell: cmd
 
-      - name: Copy runtime DLLs
-        run: |
-          for /r vcpkg_installed %%F in (*.dll) do copy /Y "%%F" build\
-        shell: cmd
-
       - name: Package YurOTS
         run: |
-          if not exist dist mkdir dist
-          if not exist dist\YurOTS mkdir dist\YurOTS
-          copy /Y build\yur.otserv.exe dist\YurOTS\
-          copy /Y config.lua dist\YurOTS\
-          xcopy /E /I /Y data dist\YurOTS\data\
-          for /r vcpkg_installed %%F in (*.dll) do copy /Y "%%F" dist\YurOTS\
-          powershell -NoProfile -Command "Compress-Archive -Path dist/YurOTS -DestinationPath dist/YurOTS-windows-x64.zip -Force"
-        shell: cmd
+          $ErrorActionPreference = 'Stop'
+          $runtimeDir = 'build/vcpkg_installed/x64-windows/bin'
+          $dlls = Get-ChildItem -LiteralPath $runtimeDir -Filter '*.dll' -File
+          if (-not $dlls) { throw "No runtime DLLs found in $runtimeDir" }
+
+          $packageDir = 'dist/YurOTS'
+          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
+          Copy-Item -LiteralPath 'build/yur.otserv.exe' -Destination $packageDir
+          Copy-Item -LiteralPath 'config.lua' -Destination $packageDir
+          Copy-Item -Path 'data' -Destination $packageDir -Recurse
+          Copy-Item -Path $dlls.FullName -Destination $packageDir
+          Compress-Archive -Path $packageDir -DestinationPath 'dist/YurOTS-windows-x64.zip' -Force
+        shell: pwsh
 
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4

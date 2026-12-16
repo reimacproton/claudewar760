@@ -2,8 +2,7 @@
 -- YurOTS Configuration File - World War Edition
 -- ============================================================================
 -- This is the main configuration file for the YurOTS server.
--- Supports multiple worlds: 1/1 Antica, 2/2 Nova, 3/3 Secura, 4/4 Amera,
--- 5/5 Calmera, 6/6 Hiberna, 7/7 Harmonia
+-- One PvP-Enforced world with seven teams.
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -41,119 +40,16 @@ ip = "0.0.0.0"
 
 -- Login message shown when players enter their account
 loginmsg = [[Welcome to World War Server!
-Use 1/1 through 7/7 to select your world:
-1/1 Antica | 2/2 Nova | 3/3 Secura
-4/4 Amera | 5/5 Calmera | 6/6 Hiberna | 7/7 Harmonia
+One PvP-Enforced world with seven teams.
 Check !frags for your kill count
 Use !report to report issues]]
 
--- Message of the Day shown when joining worlds
+-- Message of the Day shown when joining the game
 motd = [[Welcome to the World War Server!
-Worlds:
-1/1 Antica | 2/2 Nova | 3/3 Secura
-4/4 Amera | 5/5 Calmera | 6/6 Hiberna | 7/7 Harmonia]]
+One PvP-Enforced world with seven teams.]]
 motdnum = 0
 
--- ----------------------------------------------------------------------------
--- Multi-World Configuration
--- ----------------------------------------------------------------------------
--- Each world can have different settings. Worlds are selected by
--- typing the world number in character selection (e.g., "1/1" for Antica)
-
-worlds = {
-    -- World 1/1: Antica - Classic PvP-Enforced
-    [1] = {
-        name = "Antica",
-        worldtype = "pvp-enforced",
-        maxplayers = 100,
-        expmul = 1.0,
-        expmulpvp = 1.5,
-        capsystem = true,
-        learnspells = false,
-        freepremmy = false,
-        queuepremmy = true,
-    },
-
-    -- World 2/2: Nova - Balanced PvP
-    [2] = {
-        name = "Nova",
-        worldtype = "pvp",
-        maxplayers = 100,
-        expmul = 1.2,
-        expmulpvp = 1.2,
-        capsystem = true,
-        learnspells = false,
-        freepremmy = false,
-        queuepremmy = true,
-    },
-
-    -- World 3/3: Secura - No-PvP Safe World
-    [3] = {
-        name = "Secura",
-        worldtype = "no-pvp",
-        maxplayers = 150,
-        expmul = 1.5,
-        expmulpvp = 1.0,
-        capsystem = true,
-        learnspells = true,
-        freepremmy = true,
-        queuepremmy = false,
-    },
-
-    -- World 4/4: Amera - High Rate PvP-Enforced
-    [4] = {
-        name = "Amera",
-        worldtype = "pvp-enforced",
-        maxplayers = 100,
-        expmul = 2.0,
-        expmulpvp = 2.0,
-        capsystem = true,
-        learnspells = false,
-        freepremmy = false,
-        queuepremmy = true,
-    },
-
-    -- World 5/5: Calmera - Medium Rate PvP
-    [5] = {
-        name = "Calmera",
-        worldtype = "pvp",
-        maxplayers = 100,
-        expmul = 3.0,
-        expmulpvp = 1.5,
-        capsystem = true,
-        learnspells = false,
-        freepremmy = false,
-        queuepremmy = true,
-    },
-
-    -- World 6/6: Hiberna - High Rate No-PvP
-    [6] = {
-        name = "Hiberna",
-        worldtype = "no-pvp",
-        maxplayers = 150,
-        expmul = 5.0,
-        expmulpvp = 1.0,
-        capsystem = true,
-        learnspells = true,
-        freepremmy = true,
-        queuepremmy = false,
-    },
-
-    -- World 7/7: Harmonia - Hardcore PvP-Enforced
-    [7] = {
-        name = "Harmonia",
-        worldtype = "pvp-enforced",
-        maxplayers = 50,
-        expmul = 1.0,
-        expmulpvp = 2.5,
-        capsystem = true,
-        learnspells = false,
-        freepremmy = false,
-        queuepremmy = true,
-    },
-}
-
--- Default world settings (used when world-specific not defined)
+-- Single-world settings
 worldtype = "pvp-enforced"
 maxplayers = 100
 
@@ -280,7 +176,7 @@ burstarrowdmg = {1.0, 5.0, 0.34, 0.55}
 -- Base experience multiplier
 expmul = 1
 
--- PvP experience multiplier (pvp-enforced worlds)
+-- PvP experience multiplier for PvP-Enforced mode
 expmulpvp = 1
 
 -- Skill advancement multipliers (1 = normal Tibia rates)
