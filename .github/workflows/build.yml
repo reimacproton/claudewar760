@@ -1,6 +1,7 @@
 name: Build YurOTS
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -51,12 +52,22 @@ jobs:
           for /r vcpkg_installed %%F in (*.dll) do copy /Y "%%F" build\
         shell: cmd
 
+      - name: Package YurOTS
+        run: |
+          if not exist dist mkdir dist
+          if not exist dist\YurOTS mkdir dist\YurOTS
+          copy /Y build\yur.otserv.exe dist\YurOTS\
+          copy /Y config.lua dist\YurOTS\
+          xcopy /E /I /Y data dist\YurOTS\data\
+          for /r vcpkg_installed %%F in (*.dll) do copy /Y "%%F" dist\YurOTS\
+          powershell -NoProfile -Command "Compress-Archive -Path dist/YurOTS -DestinationPath dist/YurOTS-windows-x64.zip -Force"
+        shell: cmd
+
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4
         with:
           name: yur.otserv-windows-x64
           path: |
-            build/yur.otserv.exe
-            build/*.dll
+            dist/YurOTS-windows-x64.zip
           if-no-files-found: error
           retention-days: 30
