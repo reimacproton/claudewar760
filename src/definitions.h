@@ -32,6 +32,8 @@
 #define xmlFreeOTSERV(s)	xmlFree(s)
 #endif
 
+#define BOOST_BIND_GLOBAL_PLACEHOLDERS
+
 #if defined(__WINDOWS__) || defined(WIN32)
 
 #define OTSYS_THREAD_RETURN  void

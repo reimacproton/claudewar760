@@ -179,11 +179,10 @@ private:
 	unsigned long curNode;
 };
 
-template<class T> class lessPointer : public std::binary_function<T*, T*, bool> {
-		  public:
-		  bool operator()(T*& t1, T*& t2) {
-				return *t1 < *t2;
-		  }
+template<class T> struct lessPointer {
+	bool operator()(T*& t1, T*& t2) const {
+		return *t1 < *t2;
+	}
 };
 
 typedef std::list<Creature*> SpectatorVec;

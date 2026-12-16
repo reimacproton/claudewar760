@@ -355,7 +355,8 @@ NpcScript::NpcScript(std::string scriptname, Npc* npc){
 	this->loaded = false;
 	if(scriptname == "")
 		return;
-	luaState = lua_open();
+	luaState = luaL_newstate();
+	luaL_openlibs(luaState);
 	luaopen_loadlib(luaState);
 	luaopen_base(luaState);
 	luaopen_math(luaState);
@@ -370,7 +371,7 @@ NpcScript::NpcScript(std::string scriptname, Npc* npc){
 		return;
 	else
 		fclose(in);
-	lua_dofile(luaState, scriptname.c_str());
+	luaL_dofile(luaState, scriptname.c_str());
 	this->loaded=true;
 	this->npc=npc;
 	this->setGlobalNumber("addressOfNpc", (int)npc);
@@ -378,8 +379,7 @@ NpcScript::NpcScript(std::string scriptname, Npc* npc){
 }
 
 void NpcScript::onThink(){
-	lua_pushstring(luaState, "onThink");
-	lua_gettable(luaState, LUA_GLOBALSINDEX);
+	lua_getglobal(luaState, "onThink");
 	if(lua_pcall(luaState, 0, 0, 0)){
 		std::cerr << "NpcScript: onThink: lua error: " << lua_tostring(luaState, -1) << std::endl;
 		lua_pop(luaState,1);
@@ -395,8 +395,7 @@ void NpcScript::onThink(){
 
 void NpcScript::onCreatureAppear(unsigned long cid){
 	if(npc->getID() != cid){
-		lua_pushstring(luaState, "onCreatureAppear");
-		lua_gettable(luaState, LUA_GLOBALSINDEX);
+		lua_getglobal(luaState, "onCreatureAppear");
 		lua_pushnumber(luaState, cid);
 		if(lua_pcall(luaState, 1, 0, 0)){
 			std::cerr << "NpcScript: onCreatureAppear: lua error: " << lua_tostring(luaState, -1) << std::endl;
@@ -412,8 +411,7 @@ void NpcScript::onCreatureAppear(unsigned long cid){
 }
 
 void NpcScript::onCreatureDisappear(int cid){
-	lua_pushstring(luaState, "onCreatureDisappear");
-	lua_gettable(luaState, LUA_GLOBALSINDEX);
+	lua_getglobal(luaState, "onCreatureDisappear");
 	lua_pushnumber(luaState, cid);
 	if(lua_pcall(luaState, 1, 0, 0)){
 		std::cerr << "NpcScript: onCreatureDisappear: lua error: " << lua_tostring(luaState, -1) << std::endl;
@@ -433,8 +431,7 @@ void NpcScript::onCreatureSay(int cid, SpeakClasses type, const std::string &tex
 		return;
 
 	//now we need to call the function
-	lua_pushstring(luaState, "onCreatureSay");
-	lua_gettable(luaState, LUA_GLOBALSINDEX);
+	lua_getglobal(luaState, "onCreatureSay");
 	lua_pushnumber(luaState, cid);
 	lua_pushnumber(luaState, type);
 	lua_pushstring(luaState, text.c_str());

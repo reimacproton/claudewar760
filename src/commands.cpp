@@ -143,7 +143,7 @@ bool Commands::loadXml(const std::string &_datadir){
 			const char* str = (char*)p->name;
 
 			if (strcmp(str, "command") == 0){
-				char *tmp = (char*)xmlGetProp(p, (const xmlChar *) "cmd");
+				const char *tmp = (char*)xmlGetProp(p, (const xmlChar *) "cmd");
 				if(tmp){
 					CommandMap::iterator it = commandMap.find(tmp);
 					int alevel;
