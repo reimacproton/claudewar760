@@ -4,8 +4,5 @@
     "repository": "https://github.com/microsoft/vcpkg",
     "baseline": "2024.01.15"
   },
-  "registries": [],
-  "overlay-ports": [],
-  "overlay-triplets": [],
-  "builtin-baseline": "2024.01.15"
+  "registries": []
 }

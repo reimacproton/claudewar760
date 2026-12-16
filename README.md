@@ -133,19 +133,50 @@ cmake .. -DENABLE_SQL=ON -DENABLE_SQL_MAP=ON
 
 ### vcpkg Setup (if not already installed)
 
-```bash
-# Install vcpkg
-git clone https://github.com/microsoft/vcpkg
-cd vcpkg
-./bootstrap-vcpkg.sh  # or bootstrap-vcpkg.bat on Windows
+**Using the provided scripts (recommended):**
 
-# Set environment variable (add to shell profile for persistence)
-export VCPKG_ROOT=/path/to/vcpkg
-export PATH=$VCPKG_ROOT:$PATH
+```powershell
+# Windows
+.\install_vcpkg.bat
 
-# Install dependencies
-vcpkg install lua zlib libxml2 mysql:x64-windows
+# Linux/macOS
+chmod +x install_vcpkg.sh
+./install_vcpkg.sh
 ```
+
+**Manual setup:**
+
+1. **Configure Git Authentication** (required for cloning vcpkg):
+```bash
+# Set your GitHub Personal Access Token
+export GITHUB_TOKEN=ghp_your_token_here
+
+# Configure git to use HTTPS instead of SSH with token auth
+git config --global credential.helper "cache --timeout=3600"
+git config --global url."https://${GITHUB_TOKEN}:@github.com/".insteadOf "git@github.com:"
+```
+
+2. **Clone vcpkg**:
+```bash
+git clone https://github.com/microsoft/vcpkg vcpkg
+cd vcpkg
+```
+
+3. **Bootstrap vcpkg**:
+```bash
+# Windows
+.\bootstrap-vcpkg.bat
+
+# Linux/macOS
+./bootstrap-vcpkg.sh
+```
+
+4. **Install dependencies**:
+```bash
+vcpkg install lua zlib libxml2
+```
+
+> **Note:** If git clone fails with credential prompts, ensure you have set `GITHUB_TOKEN` environment variable with a valid Personal Access Token. See `VCPKG_SETUP.md` for detailed troubleshooting.
 
 ## Configuration
 
