@@ -27,22 +27,18 @@ jobs:
       - name: Install Ninja
         run: choco install ninja -y
 
-      - name: Install vcpkg
-        run: |
-          git clone --depth 1 --branch 2023.11.20 https://github.com/Microsoft/vcpkg.git C:\vcpkg
-          C:\vcpkg\bootstrap-vcpkg.bat --no-self-update
-        shell: pwsh
-
-      - name: Install dependencies via vcpkg
-        run: |
-          C:\vcpkg\vcpkg install lua:x64-windows libxml2:x64-windows zlib:x64-windows boost:x64-windows --triplet x64-windows
-        shell: cmd
+      - name: Setup vcpkg
+        uses: lukka/get-vcpkg@v1.2.2
+        with:
+          vcpkgVersion: '2023.11.20'
+          vcpkgArguments: 'install lua:x64-windows libxml2:x64-windows zlib:x64-windows boost:x64-windows --triplet x64-windows'
+          # Uses GitHub Actions cache automatically to speed up subsequent runs
 
       - name: Configure CMake
         run: |
           cmake -B build -S . ^
             -G "Ninja" ^
-            -DCMAKE_TOOLCHAIN_FILE=C:\vcpkg\scripts\buildsystems\vcpkg.cmake ^
+            -DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake ^
             -DCMAKE_BUILD_TYPE=Release ^
             -DENABLE_SQL=OFF
         shell: cmd
