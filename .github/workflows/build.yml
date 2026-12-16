@@ -28,21 +28,27 @@ jobs:
         run: choco install ninja -y
 
       - name: Setup vcpkg
-        uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgJsonGlob: 'vcpkg.json'
+        run: |
+          C:\vcpkg\bootstrap-vcpkg.bat
+          C:\vcpkg\vcpkg.exe install --triplet=x64-windows
+        shell: cmd
 
       - name: Configure CMake
         run: |
           cmake -B build -S . ^
             -G "Ninja" ^
-            -DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake ^
+            -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake ^
             -DCMAKE_BUILD_TYPE=Release ^
             -DENABLE_SQL=OFF
         shell: cmd
 
       - name: Build project
         run: cmake --build build --parallel
+        shell: cmd
+
+      - name: Copy runtime DLLs
+        run: |
+          for /r vcpkg_installed %%F in (*.dll) do copy /Y "%%F" build\
         shell: cmd
 
       - name: Upload executable artifact
