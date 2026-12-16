@@ -27,12 +27,10 @@ jobs:
       - name: Install Ninja
         run: choco install ninja -y
 
-      - name: Setup vcpkg (manual bootstrap)
-        run: |
-          git clone https://github.com/vcpkg/vcpkg.git
-          .\vcpkg\bootstrap-vcpkg.sh
-          .\vcpkg\vcpkg install lua:x64-windows libxml2:x64-windows zlib:x64-windows boost:x64-windows --triplet x64-windows
-        shell: cmd
+      - name: Setup vcpkg
+  uses: Microsoft/setup-vcpkg@v2
+  with:
+    vcpkg-version: '1.81.0'
 
       - name: Configure CMake
         run: |
