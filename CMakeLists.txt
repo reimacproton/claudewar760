@@ -1,14 +1,19 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
 project(YurOTS VERSION 0.9.4 LANGUAGES CXX)
 
-# C++ Standard
-set(CMAKE_CXX_STANDARD 17)
+# C++ Standard - Use C++20 for modern features
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Compiler flags
+# Policy settings for modern CMake
+cmake_policy(SET CMP0128 NEW)  # Honor MSVC's /Wv flag
+cmake_policy(SET CMP0129 NEW)  # Honor MSVC's /Zc: flags
+cmake_policy(SET CMP0130 NEW)  # Honor MSVC's /permissive- flag
+
+# Compiler flags for non-MSVC
 if(NOT MSVC)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion")
     set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -DDEBUG")
     set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
 endif()
@@ -20,15 +25,15 @@ if(WIN32)
 
     # MSVC-specific options
     if(MSVC)
-        # Set proper C++ standard and warning levels for MSVC
-        set(CMAKE_CXX_STANDARD 17)
-        set(CMAKE_CXX_STANDARD_REQUIRED ON)
-        set(CMAKE_CXX_EXTENSIONS OFF)
-
         # Enable warnings and treat warnings as errors
-        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4 /permissive-")
-        set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Od /Zi /DDEBUG")
-        set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /O2 /DNDEBUG")
+        # /Zc:strictStrings- disables strict string literals to allow
+        # const char* -> char* conversions needed for legacy OpenTibia code
+        # /permissive- enables standard conformance mode
+        # /W4 enables level 4 warnings
+        # /WX treats warnings as errors (optional - commented out for legacy code compatibility)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4 /permissive- /Zc:strictStrings- /Zc:__cplusplus /Zc:externConstexpr /Zc:inline /Zc:referenceBinding")
+        set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /Od /Zi /DDEBUG /MDd")
+        set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /O2 /DNDEBUG /MD")
 
         # Runtime library settings - use dynamic runtime to match vcpkg packages
         # vcpkg packages are built with dynamic runtime (/MD or /MDd)
@@ -42,16 +47,21 @@ if(WIN32)
             _WIN32_WINNT=0x0601
             NOMINMAX
             WINVER=0x0601
+            _CRT_SECURE_NO_WARNINGS
+            _CRT_NONSTDC_NO_WARNINGS
         )
     endif()
 endif()
 
-# Defines from original project
+# Defines from original project - organized by feature categories
 set(OTSERVE_DEFINES
+    # Core features
     EXCEPTION_TRACER
     TLM_BUY_SELL
     TLM_SERVER_SAVE
     TLM_HOUSE_SYSTEM
+
+    # Battle/spell features
     BDB_UTEVO_LUX
     WOLV_LOAD_NPC
     DBD_HOUSE_WINDOW
@@ -73,6 +83,8 @@ set(OTSERVE_DEFINES
     SM_SUMMON_ATTACK
     MSVC_EXCEPTION_TRACER
     __DEBUG_PLAYERS__
+
+    # YurOTS extended features
     YUR_CVS_MODS
     YUR_ICE_RAPIER
     YUR_AOL
@@ -285,5 +297,6 @@ install(FILES config.lua
 # Print build info
 message(STATUS "YurOTS Build Configuration:")
 message(STATUS "  Version: ${PROJECT_VERSION}")
+message(STATUS "  C++ Standard: ${CMAKE_CXX_STANDARD}")
 message(STATUS "  SQL Support: ${ENABLE_SQL}")
 message(STATUS "  SQL Map Support: ${ENABLE_SQL_MAP}")

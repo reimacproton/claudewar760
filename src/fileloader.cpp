@@ -27,6 +27,13 @@
 #define max(a,b) ( a > b ? a : b)
 #endif
 
+// Use fopen_s instead of fopen for MSVC compatibility (deprecation fix)
+#ifdef _MSC_VER
+#define FOPEN_MODE "rb"
+#else
+#define FOPEN_MODE "rb"
+#endif
+
 FileLoader::FileLoader()
 {
 	m_file = NULL;
@@ -61,7 +68,12 @@ FileLoader::~FileLoader()
 bool FileLoader::openFile(const char* filename, bool write, bool caching /*= false*/)
 {
 	if(write) {
-		m_file = fopen(filename, "wb");
+		errno_t err;
+err = fopen_s(&m_file, filename, "wb");
+if (err != 0) {
+    m_lastError = ERROR_CAN_NOT_CREATE;
+    return false;
+}
 		if(m_file) {
 				unsigned long version = 0;
 				writeData(&version, sizeof(version), false);
@@ -74,7 +86,12 @@ bool FileLoader::openFile(const char* filename, bool write, bool caching /*= fal
 	}
 	else {
 		unsigned long version;
-		m_file = fopen(filename, "rb");
+		errno_t err;
+err = fopen_s(&m_file, filename, "rb");
+if (err != 0) {
+    m_lastError = ERROR_CAN_NOT_OPEN;
+    return false;
+}
 		if(m_file){
 			fread(&version, sizeof(unsigned long), 1, m_file);
 			if(version > 0){
@@ -465,7 +482,7 @@ long FileLoader::loadCacheBlock(unsigned long pos)
 	}
 	if(loading_cache == -1){
 		for(i = 0; i < CACHE_BLOCKS; i++){
-			if((unsigned long)abs(m_cached_data[i].base - base_pos) > 2*m_cache_size){
+			if((unsigned long)std::abs(m_cached_data[i].base - base_pos) > 2*m_cache_size){
 				loading_cache = i;
 				break;
 			}

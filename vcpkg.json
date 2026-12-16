@@ -1,0 +1,34 @@
+{
+    "name": "yurots",
+    "version": "0.9.4",
+    "description": "YurOTS - OpenTibia Server for Tibia 7.6 (War Edition)",
+    "homepage": "https://github.com/YurOTS/YurOTS",
+    "license": "GPL-2.0-or-later",
+    "dependencies": [
+        "lua",
+        "zlib",
+        "libxml2",
+        {
+            "name": "mysql",
+            "features": [
+                "client"
+            ],
+            "default-features": false
+        }
+    ],
+    "builtin-baseline": "2024.01.15",
+    "overrides": [
+        {
+            "name": "lua",
+            "version": "5.4.6"
+        },
+        {
+            "name": "zlib",
+            "version": "1.3.1"
+        },
+        {
+            "name": "libxml2",
+            "version": "2.12.6"
+        }
+    ]
+}

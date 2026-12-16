@@ -1,0 +1,69 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "default",
+            "description": "Default configuration using vcpkg toolchain",
+            "hidden": true,
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "VCPKG_TARGET_TRIPLET": "x64-windows"
+            }
+        },
+        {
+            "name": "release",
+            "inherits": "default",
+            "displayName": "Release Build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "debug",
+            "inherits": "default",
+            "displayName": "Debug Build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release-sql",
+            "inherits": "release",
+            "displayName": "Release Build with SQL",
+            "cacheVariables": {
+                "ENABLE_SQL": "ON"
+            }
+        },
+        {
+            "name": "debug-sql",
+            "inherits": "debug",
+            "displayName": "Debug Build with SQL",
+            "cacheVariables": {
+                "ENABLE_SQL": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "build-release",
+            "configurePreset": "release",
+            "configuration": "Release"
+        },
+        {
+            "name": "build-debug",
+            "configurePreset": "debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "build-release-sql",
+            "configurePreset": "release-sql",
+            "configuration": "Release"
+        },
+        {
+            "name": "build-debug-sql",
+            "configurePreset": "debug-sql",
+            "configuration": "Debug"
+        }
+    ]
+}

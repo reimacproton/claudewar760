@@ -434,6 +434,7 @@ _player(NULL)
 		return;
 	luaState = luaL_newstate();
 	luaL_openlibs(luaState);
+	lua_atpanic(luaState, NULL);
     luaL_dofile(luaState, std::string(datadir + "actions/lib/actions.lua").c_str());
     
 	FILE* in=fopen(scriptname.c_str(), "r");

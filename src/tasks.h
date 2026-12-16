@@ -28,6 +28,10 @@
 #include "player.h"
 #include "game.h"
 
+#include <boost/bind/placeholders.hpp>
+using boost::arg_names::_1;
+using boost::arg_names::_2;
+
 /*
 class MovePlayer : public std::binary_function<Game*, Direction, int> {
 public:
