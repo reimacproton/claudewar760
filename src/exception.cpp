@@ -226,19 +226,19 @@ EXCEPTION_DISPOSITION
 	*outdriver << std::endl ;
 	
 	//registers
-	*outdriver << "eax = ";printPointer(outdriver,ContextRecord->Eax);*outdriver << std::endl;
-	*outdriver << "ebx = ";printPointer(outdriver,ContextRecord->Ebx);*outdriver << std::endl;
-	*outdriver << "ecx = ";printPointer(outdriver,ContextRecord->Ecx);*outdriver << std::endl;
-	*outdriver << "edx = ";printPointer(outdriver,ContextRecord->Edx);*outdriver << std::endl;
-	*outdriver << "esi = ";printPointer(outdriver,ContextRecord->Esi);*outdriver << std::endl;
-	*outdriver << "edi = ";printPointer(outdriver,ContextRecord->Edi);*outdriver << std::endl;
-	*outdriver << "ebp = ";printPointer(outdriver,ContextRecord->Ebp);*outdriver << std::endl;
-	*outdriver << "esp = ";printPointer(outdriver,ContextRecord->Esp);*outdriver << std::endl;
+	*outdriver << "eax = ";printPointer(outdriver,ContextRecord->Rax);*outdriver << std::endl;
+	*outdriver << "ebx = ";printPointer(outdriver,ContextRecord->Rbx);*outdriver << std::endl;
+	*outdriver << "ecx = ";printPointer(outdriver,ContextRecord->Rcx);*outdriver << std::endl;
+	*outdriver << "edx = ";printPointer(outdriver,ContextRecord->Rdx);*outdriver << std::endl;
+	*outdriver << "esi = ";printPointer(outdriver,ContextRecord->Rsi);*outdriver << std::endl;
+	*outdriver << "edi = ";printPointer(outdriver,ContextRecord->Rdi);*outdriver << std::endl;
+	*outdriver << "ebp = ";printPointer(outdriver,ContextRecord->Rbp);*outdriver << std::endl;
+	*outdriver << "esp = ";printPointer(outdriver,ContextRecord->Rsp);*outdriver << std::endl;
 	*outdriver << "efl = " << ContextRecord->EFlags << std::endl;
 	*outdriver << std::endl;
 	
 	//stack dump
-	esp = (unsigned long *)(ContextRecord->Esp);
+	esp = (unsigned long *)(ContextRecord->Rsp);
 	VirtualQuery(esp, &mbi, sizeof(mbi));
 	stacklimit = (unsigned long*)((unsigned long)(mbi.BaseAddress) + mbi.RegionSize);
 	
@@ -247,7 +247,7 @@ EXCEPTION_DISPOSITION
 		" to: " << (unsigned long)stacklimit << std::endl;
 	
 	stackstart = esp;
-	next_ret = (unsigned long*)(ContextRecord->Ebp);
+	next_ret = (unsigned long*)(ContextRecord->Rbp);
 	while(esp<stacklimit){
 		stack_val = *esp;
 		if(foundRetAddress)
@@ -293,7 +293,7 @@ EXCEPTION_DISPOSITION
 void printPointer(std::ostream* output,unsigned long p){
 	*output << p;
 	if(IsBadReadPtr((void*)p,4) == 0){
-		*output << " -> " << *(unsigned long*)p;
+		*output << " -> " << *\(unsigned long long*\)p;
 	}
 }
 
