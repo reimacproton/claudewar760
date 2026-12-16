@@ -400,7 +400,8 @@ bool SpawnManager::startup()
 	}
 
 	if(!spawns.empty()) {
-		game->addEvent(makeTask(20000, [this](Game*) { game->checkSpawns(20000); }));
+		Game* gamePtr = game;
+		gamePtr->addEvent(makeTask(20000, [gamePtr](Game*) { gamePtr->checkSpawns(20000); }));
 	}
 
 	return true;
