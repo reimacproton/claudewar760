@@ -24,6 +24,7 @@
 #include <string>
 #include <cmath>
 #include <sstream>
+#include <chrono>
 
 bool fileExists(char* filename)
 {
@@ -189,19 +190,19 @@ int safe_atoi(const char* str)
 double timer()
 {
 	static bool running = false;
-	static _timeb start, end;
+	static std::chrono::steady_clock::time_point start;
 
 	if (!running)
 	{
-		_ftime(&start);
+		start = std::chrono::steady_clock::now();
 		running = true;
 		return 0.0;
 	}
 	else
 	{
-		_ftime(&end);
+		auto end = std::chrono::steady_clock::now();
 		running = false;
-		return (end.time-start.time)+(end.millitm-start.millitm)/1000.0;
+		return std::chrono::duration<double>(end - start).count();
 	}
 }
 

@@ -23,6 +23,7 @@
 #define __LUASCRIPT_H__
 
 #include <string>
+#include <cstdint>
 extern "C"
 {
 #include <lua.h>
@@ -33,7 +34,7 @@ extern "C"
 extern "C" struct lua_State;
 
 #ifdef YUR_HIGH_LEVELS
-typedef __int64 exp_t;
+typedef int64_t exp_t;
 #else
 typedef unsigned long exp_t;
 #endif //YUR_HIGH_LEVELS
@@ -177,7 +178,7 @@ public:
   std::string getGlobalStringField (std::string var, const int key, const std::string &defString = "");
   // set a var to a val
   int setGlobalString(std::string var, std::string val);
-  int setGlobalNumber(std::string var, int val);
+  int setGlobalNumber(std::string var, lua_Integer val);
 
 protected:
 	std::string luaFile;   // the file we represent

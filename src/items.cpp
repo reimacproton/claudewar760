@@ -267,7 +267,9 @@ int Items::loadFromOtb(std::string file)
 	}
 
 	if(Items::dwMinorVersion != CLIENT_VERSION_760){
-		std::cout << "Not supported items.otb client version." << std::endl;
+		std::cout << "Not supported items.otb client version "
+		          << Items::dwMajorVersion << "." << Items::dwMinorVersion
+		          << "." << Items::dwBuildNumber << "." << std::endl;
 		return ERROR_INVALID_FORMAT;
 	}
 

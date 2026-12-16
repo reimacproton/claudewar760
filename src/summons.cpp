@@ -23,6 +23,7 @@
 #include <libxml/xmlmemory.h>
 #include <libxml/parser.h>
 #include <algorithm>
+#include <cstring>
 
 extern LuaScript g_config;
 

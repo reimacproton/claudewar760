@@ -357,14 +357,9 @@ NpcScript::NpcScript(std::string scriptname, Npc* npc){
 		return;
 	luaState = luaL_newstate();
 	luaL_openlibs(luaState);
-	luaopen_loadlib(luaState);
-	luaopen_base(luaState);
-	luaopen_math(luaState);
-	luaopen_string(luaState);
-	luaopen_io(luaState);
 	
 	std::string datadir = g_config.getGlobalString("datadir");
-    lua_dofile(luaState, std::string(datadir + "npc/scripts/lib/npc.lua").c_str());
+    luaL_dofile(luaState, std::string(datadir + "npc/scripts/lib/npc.lua").c_str());
 	
 	FILE* in=fopen(scriptname.c_str(), "r");
 	if(!in)
@@ -374,7 +369,7 @@ NpcScript::NpcScript(std::string scriptname, Npc* npc){
 	luaL_dofile(luaState, scriptname.c_str());
 	this->loaded=true;
 	this->npc=npc;
-	this->setGlobalNumber("addressOfNpc", (int)npc);
+	this->setGlobalNumber("addressOfNpc", static_cast<lua_Integer>(reinterpret_cast<std::uintptr_t>(npc)));
 	this->registerFunctions();
 }
 
@@ -504,9 +499,9 @@ int NpcScript::registerFunctions()
 
 Npc* NpcScript::getNpc(lua_State *L){
 	lua_getglobal(L, "addressOfNpc");
-	int val = (int)lua_tonumber(L, -1);
+	std::uintptr_t val = static_cast<std::uintptr_t>(lua_tointeger(L, -1));
 	lua_pop(L,1);
-	Npc* mynpc = (Npc*)val;
+	Npc* mynpc = reinterpret_cast<Npc*>(val);
 
 	if(!mynpc){
 		return 0;
@@ -566,7 +561,7 @@ int NpcScript::luaSelfGetPos(lua_State *L){
 }
 
 int NpcScript::luaActionSay(lua_State* L){
-	int len = (uint32_t)lua_strlen(L, -1);
+	int len = (uint32_t)lua_rawlen(L, -1);
 	std::string msg(lua_tostring(L, -1), len);
 	lua_pop(L,1);
 	//now, we got the message, we now have to find out

@@ -27,7 +27,6 @@
 #include "game.h"
 
 typedef unsigned char attribute_t;
-typedef unsigned long flags_t;
 
 enum tile_flags_t{
 	TILE_PZ = 1,
@@ -406,7 +405,7 @@ Item* IOMapOTBM::unserializaItemNode(FileLoader* f, NODE node)
 						container->addItem(item);
 					}
 					else{
-						return false;
+						return nullptr;
 					}
 				}
 				item_node = f->getNextNode(item_node, type);

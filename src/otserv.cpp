@@ -513,8 +513,17 @@ int main(int argc, char *argv[])
 	std::cout << ":: Loading lua script config.lua... ";
 #ifdef _HOMEDIR_CONF_
 	std::string configpath;
-	configpath = getenv("HOME");
-	configpath += "/.otserv/config.lua";
+	FILE* localConfig = fopen("config.lua", "r");
+	if(localConfig) {
+		fclose(localConfig);
+		configpath = "config.lua";
+	}
+	else {
+		const char* home = getenv("HOME");
+		if(!home)
+			home = ".";
+		configpath = std::string(home) + "/.otserv/config.lua";
+	}
 	if (!g_config.OpenFile(configpath.c_str()))
 #else
 	if (!g_config.OpenFile("config.lua"))
@@ -554,9 +563,12 @@ int main(int argc, char *argv[])
 
 	// load item data
 	std::cout << ":: Loading items.otb...             ";
-	if (Item::items.loadFromOtb(g_config.getGlobalString("datadir") + "items/items.otb"))
+	int itemsError = Item::items.loadFromOtb(g_config.getGlobalString("datadir") + "items/items.otb");
+	if (itemsError)
 	{
-		ErrorMessage("Could not load items.otb!");
+		std::cerr << std::endl;
+		std::string itemsErrorMessage = "Could not load items.otb (error " + std::to_string(itemsError) + ")!";
+		ErrorMessage(itemsErrorMessage.c_str());
 		return -1;
 	}
 	std::cout << "[done]" << std::endl;

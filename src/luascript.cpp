@@ -43,8 +43,13 @@ int LuaScript::OpenFile(const char *filename)
 	luaState = luaL_newstate();
 	luaL_openlibs(luaState);
 
-	if (luaL_dofile(luaState, filename))
+	if (luaL_dofile(luaState, filename)) {
+		const char* error = lua_tostring(luaState, -1);
+		std::cerr << "Lua error loading " << filename << ": "
+		          << (error ? error : "unknown Lua error") << std::endl;
+		lua_pop(luaState, 1);
 		return false;
+	}
 	NO_VOC_SPEED = atof(getGlobalStringField("speed", 1, "2.0").c_str());
     SORC_SPEED = atof(getGlobalStringField("speed", 2, "2.0").c_str());
     DRUID_SPEED = atof(getGlobalStringField("speed", 3, "2.0").c_str());
@@ -224,7 +229,7 @@ std::string LuaScript::getGlobalString(std::string var, const std::string &defSt
   if(!lua_isstring(luaState, -1))
   	  return defString;
 
-	int len = (int)lua_strlen(luaState, -1);
+	int len = (int)lua_rawlen(luaState, -1);
 	std::string ret(lua_tostring(luaState, -1), len);
 	lua_pop(luaState,1);
 
@@ -250,8 +255,8 @@ int LuaScript::setGlobalString(std::string var, std::string val)
 	return false;
 }
 
-int LuaScript::setGlobalNumber(std::string var, int val){
-	lua_pushnumber(luaState, val);
+int LuaScript::setGlobalNumber(std::string var, lua_Integer val){
+	lua_pushinteger(luaState, val);
 	lua_setglobal(luaState, var.c_str());
 	return true;
 }

@@ -5,6 +5,7 @@
     "homepage": "https://github.com/YurOTS/YurOTS",
     "license": "GPL-2.0-or-later",
     "dependencies": [
+        "boost",
         "lua",
         "zlib",
         "libxml2",

@@ -19,6 +19,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "fileloader.h"
+#include <cstdint>
 
 #ifndef min
 #define min(a,b) ( a < b ? a : b)
@@ -68,14 +69,13 @@ FileLoader::~FileLoader()
 bool FileLoader::openFile(const char* filename, bool write, bool caching /*= false*/)
 {
 	if(write) {
-		errno_t err;
-err = fopen_s(&m_file, filename, "wb");
-if (err != 0) {
-    m_lastError = ERROR_CAN_NOT_CREATE;
-    return false;
-}
+		m_file = fopen(filename, "wb");
+		if(!m_file) {
+			m_lastError = ERROR_CAN_NOT_CREATE;
+			return false;
+		}
 		if(m_file) {
-				unsigned long version = 0;
+				uint32_t version = 0;
 				writeData(&version, sizeof(version), false);
 				return true;
 		}
@@ -85,17 +85,17 @@ if (err != 0) {
 		}
 	}
 	else {
-		unsigned long version;
-		errno_t err;
-err = fopen_s(&m_file, filename, "rb");
-if (err != 0) {
-    m_lastError = ERROR_CAN_NOT_OPEN;
-    return false;
-}
+		uint32_t version;
+		m_file = fopen(filename, "rb");
+		if(!m_file) {
+			m_lastError = ERROR_CAN_NOT_OPEN;
+			return false;
+		}
 		if(m_file){
-			fread(&version, sizeof(unsigned long), 1, m_file);
+			fread(&version, sizeof(uint32_t), 1, m_file);
 			if(version > 0){
 				fclose(m_file);
+				m_file = NULL;
 				m_lastError = ERROR_INVALID_FILE_VERSION;
 				return false;
 			}

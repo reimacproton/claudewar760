@@ -253,11 +253,6 @@ SpellScript::SpellScript(const std::string &datadir, std::string scriptname, Spe
 		return;
 	luaState = luaL_newstate();
 	luaL_openlibs(luaState);
-	luaopen_loadlib(luaState);
-	luaopen_base(luaState);
-	luaopen_math(luaState);
-	luaopen_string(luaState);
-	luaopen_io(luaState);
     luaL_dofile(luaState, std::string(datadir + "spells/lib/spells.lua").c_str());
 	
 	FILE* in=fopen(scriptname.c_str(), "r");
@@ -268,7 +263,7 @@ SpellScript::SpellScript(const std::string &datadir, std::string scriptname, Spe
 	luaL_dofile(luaState, scriptname.c_str());
 	this->loaded=true;
 	this->spell=spell;
-	this->setGlobalNumber("addressOfSpell", (int)spell);
+	this->setGlobalNumber("addressOfSpell", static_cast<lua_Integer>(reinterpret_cast<std::uintptr_t>(spell)));
 	this->registerFunctions();
 }
 
@@ -324,9 +319,9 @@ bool SpellScript::castSpell(Creature* creature, const Position& pos, std::string
 
 Spell* SpellScript::getSpell(lua_State *L) {
 	lua_getglobal(L, "addressOfSpell");
-	int val = (int)lua_tonumber(L, -1);
+	std::uintptr_t val = static_cast<std::uintptr_t>(lua_tointeger(L, -1));
 	lua_pop(L,1);
-	Spell* myspell = (Spell*)val;
+	Spell* myspell = reinterpret_cast<Spell*>(val);
 
 	if(!myspell){
 		return 0;

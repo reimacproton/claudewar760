@@ -64,7 +64,7 @@ set(OTSERVE_DEFINES
     # Battle/spell features
     BDB_UTEVO_LUX
     WOLV_LOAD_NPC
-    DBD_HOUSE_WINDOW
+    BD_HOUSE_WINDOW
     TR_ANTI_AFK
     ELEM_VIP_LIST
     TR_SUMMONS
@@ -128,6 +128,11 @@ if(ENABLE_SQL_MAP)
     list(APPEND OTSERVE_DEFINES ENABLESQLMAPSUPPORT)
 endif()
 
+# MSVC minidump tracing is Windows-only
+if(NOT WIN32)
+    list(REMOVE_ITEM OTSERVE_DEFINES MSVC_EXCEPTION_TRACER)
+endif()
+
 # Source files
 set(SOURCES
     src/account.cpp
@@ -135,6 +140,7 @@ set(SOURCES
     src/allocator.cpp
     src/chat.cpp
     src/commands.cpp
+    src/container.cpp
     src/creature.cpp
     src/database.cpp
     src/exception.cpp
@@ -263,13 +269,21 @@ endif()
 
 # Required dependencies - using vcpkg-provided packages
 find_package(Lua REQUIRED)
-target_link_libraries(yur.otserv PRIVATE lua)
+if(NOT LUA_INCLUDE_DIR)
+    message(FATAL_ERROR "Lua headers were not found")
+endif()
+target_include_directories(yur.otserv PRIVATE ${LUA_INCLUDE_DIR})
+target_link_libraries(yur.otserv PRIVATE ${LUA_LIBRARIES})
 
 find_package(ZLIB REQUIRED)
 target_link_libraries(yur.otserv PRIVATE ZLIB::ZLIB)
 
 find_package(LibXml2 REQUIRED)
 target_link_libraries(yur.otserv PRIVATE LibXml2::LibXml2)
+
+# Boost components used by the legacy scheduler, pools and tokenizers
+find_package(Boost REQUIRED)
+target_include_directories(yur.otserv PRIVATE ${Boost_INCLUDE_DIRS})
 
 # Optional SQL libraries
 if(ENABLE_SQL)

@@ -21,11 +21,12 @@
 #ifndef __OTSERV_ITEMLOADER_H__
 #define __OTSERV_ITEMLOADER_H__
 
+#include <cstdint>
 #include "fileloader.h"
 
 typedef unsigned char attribute_t;
 typedef unsigned short datasize_t;
-typedef unsigned long flags_t;
+typedef uint32_t flags_t;
 
 enum itemgroup_t{
 	ITEM_GROUP_NONE = 0,
@@ -186,9 +187,9 @@ struct lightBlock{
 #pragma pack(1)
 
 struct VERSIONINFO{
-	unsigned long dwMajorVersion;
-	unsigned long dwMinorVersion;
-	unsigned long dwBuildNumber;
+	uint32_t dwMajorVersion;
+	uint32_t dwMinorVersion;
+	uint32_t dwBuildNumber;
 	char CSDVersion[128];
 };
 

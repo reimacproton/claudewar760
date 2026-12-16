@@ -28,12 +28,12 @@
 #include <functional>
 #include "otsystem.h"
 
-using boost::arg_names::_1;
-using boost::arg_names::_2;
-using boost::arg_names::_3;
-using boost::arg_names::_4;
-using boost::arg_names::_5;
-using boost::arg_names::_6;
+using boost::placeholders::_1;
+using boost::placeholders::_2;
+using boost::placeholders::_3;
+using boost::placeholders::_4;
+using boost::placeholders::_5;
+using boost::placeholders::_6;
 
 class Game;
 

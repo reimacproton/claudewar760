@@ -21,10 +21,12 @@
 #ifndef __OTSERV_FILELOADER_H__
 #define __OTSERV_FILELOADER_H__
 
+#include <cstring>
+#include <cstdint>
 #include <string>
 #include "stdio.h"
 
-typedef unsigned long NODE;
+typedef uint32_t NODE;
 
 #define NO_NODE 0
 
@@ -151,7 +153,11 @@ public:
 	}
 	
 	inline bool GET_ULONG(unsigned long &ret){
-		return GET_VALUE(ret);
+		uint32_t value = 0;
+		if(!GET_VALUE(value))
+			return false;
+		ret = value;
+		return true;
 	}
 	
 	inline bool GET_USHORT(unsigned short &ret){

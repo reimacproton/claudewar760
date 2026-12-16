@@ -445,7 +445,7 @@ _player(NULL)
 	else
 		fclose(in);
 	luaL_dofile(luaState, scriptname.c_str());
-	this->setGlobalNumber("addressOfActionScript", (int)this);
+	this->setGlobalNumber("addressOfActionScript", static_cast<lua_Integer>(reinterpret_cast<std::uintptr_t>(this)));
 	this->loaded = true;
 	this->registerFunctions();
 }
@@ -707,8 +707,9 @@ int ActionScript::registerFunctions()
 
 ActionScript* ActionScript::getActionScript(lua_State *L){
 	lua_getglobal(L, "addressOfActionScript");
-	int val = (int)internalGetNumber(L);
-	ActionScript* myaction = (ActionScript*)val;
+	std::uintptr_t val = static_cast<std::uintptr_t>(lua_tointeger(L, -1));
+	lua_pop(L, 1);
+	ActionScript* myaction = reinterpret_cast<ActionScript*>(val);
 	if(!myaction){
 		return 0;
 	}
